@@ -1,266 +1,3 @@
--- TEDDY temporary client-side key gate
--- Temporary access key: ADMIN
--- NOTE: This is only a local UI gate. The key is visible in the source and is not secure authentication.
-do
-    local Players = game:GetService("Players")
-    local TweenService = game:GetService("TweenService")
-    local player = Players.LocalPlayer
-    while not game:IsLoaded() or not player do
-        task.wait(0.1)
-        player = Players.LocalPlayer
-    end
-
-    local ACCESS_KEY = "ADMIN"
-    local verified = false
-    local playerGui = player:WaitForChild("PlayerGui")
-
-    local oldGate = playerGui:FindFirstChild("TEDDYKeyGate")
-    if oldGate then
-        oldGate:Destroy()
-    end
-
-    local gui = Instance.new("ScreenGui")
-    gui.Name = "TEDDYKeyGate"
-    gui.ResetOnSpawn = false
-    gui.IgnoreGuiInset = true
-    gui.DisplayOrder = 10000
-    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    gui.Parent = playerGui
-
-    local overlay = Instance.new("Frame")
-    overlay.Name = "Overlay"
-    overlay.Size = UDim2.fromScale(1, 1)
-    overlay.BackgroundColor3 = Color3.fromRGB(7, 12, 22)
-    overlay.BackgroundTransparency = 0.22
-    overlay.BorderSizePixel = 0
-    overlay.Parent = gui
-
-    local card = Instance.new("Frame")
-    card.Name = "LoginCard"
-    card.AnchorPoint = Vector2.new(0.5, 0.5)
-    card.Position = UDim2.fromScale(0.5, 0.5)
-    card.Size = UDim2.fromOffset(410, 320)
-    card.BackgroundColor3 = Color3.fromRGB(19, 29, 45)
-    card.BorderSizePixel = 0
-    card.Parent = overlay
-
-    local cardCorner = Instance.new("UICorner")
-    cardCorner.CornerRadius = UDim.new(0, 18)
-    cardCorner.Parent = card
-
-    local cardStroke = Instance.new("UIStroke")
-    cardStroke.Color = Color3.fromRGB(115, 193, 211)
-    cardStroke.Thickness = 1.5
-    cardStroke.Transparency = 0.12
-    cardStroke.Parent = card
-
-    local cardGradient = Instance.new("UIGradient")
-    cardGradient.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 43, 65)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(15, 24, 39))
-    })
-    cardGradient.Rotation = 90
-    cardGradient.Parent = card
-
-    local banner = Instance.new("Frame")
-    banner.Name = "Banner"
-    banner.Size = UDim2.new(1, 0, 0, 104)
-    banner.BackgroundColor3 = Color3.fromRGB(48, 100, 132)
-    banner.BorderSizePixel = 0
-    banner.ClipsDescendants = true
-    banner.Parent = card
-
-    local bannerCorner = Instance.new("UICorner")
-    bannerCorner.CornerRadius = UDim.new(0, 18)
-    bannerCorner.Parent = banner
-
-    local bannerGradient = Instance.new("UIGradient")
-    bannerGradient.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(46, 105, 139)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(71, 154, 167)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(53, 89, 139))
-    })
-    bannerGradient.Parent = banner
-
-    local bear = Instance.new("TextLabel")
-    bear.BackgroundTransparency = 1
-    bear.Position = UDim2.fromOffset(20, 13)
-    bear.Size = UDim2.fromOffset(68, 68)
-    bear.Font = Enum.Font.GothamBold
-    bear.Text = "🐻"
-    bear.TextSize = 48
-    bear.Parent = banner
-
-    local brand = Instance.new("TextLabel")
-    brand.BackgroundTransparency = 1
-    brand.Position = UDim2.fromOffset(96, 21)
-    brand.Size = UDim2.new(1, -112, 0, 34)
-    brand.Font = Enum.Font.GothamBlack
-    brand.Text = "TEDDY"
-    brand.TextColor3 = Color3.fromRGB(255, 255, 255)
-    brand.TextSize = 27
-    brand.TextXAlignment = Enum.TextXAlignment.Left
-    brand.Parent = banner
-
-    local brandSub = Instance.new("TextLabel")
-    brandSub.BackgroundTransparency = 1
-    brandSub.Position = UDim2.fromOffset(98, 55)
-    brandSub.Size = UDim2.new(1, -112, 0, 22)
-    brandSub.Font = Enum.Font.GothamMedium
-    brandSub.Text = "WINTER ACCESS PORTAL"
-    brandSub.TextColor3 = Color3.fromRGB(222, 242, 250)
-    brandSub.TextSize = 10
-    brandSub.TextXAlignment = Enum.TextXAlignment.Left
-    brandSub.Parent = banner
-
-    -- Small decorative snowflakes in the banner.
-    for i = 1, 12 do
-        local flake = Instance.new("TextLabel")
-        flake.BackgroundTransparency = 1
-        flake.Size = UDim2.fromOffset(18, 18)
-        flake.Position = UDim2.new((i * 37 % 100) / 100, 0, (i * 19 % 75) / 100, 0)
-        flake.Font = Enum.Font.GothamBold
-        flake.Text = (i % 2 == 0) and "❄" or "·"
-        flake.TextColor3 = Color3.fromRGB(235, 249, 255)
-        flake.TextTransparency = 0.25
-        flake.TextSize = (i % 3 == 0) and 15 or 11
-        flake.ZIndex = 2
-        flake.Parent = banner
-    end
-
-    local heading = Instance.new("TextLabel")
-    heading.BackgroundTransparency = 1
-    heading.Position = UDim2.fromOffset(26, 119)
-    heading.Size = UDim2.new(1, -52, 0, 27)
-    heading.Font = Enum.Font.GothamBold
-    heading.Text = "Enter your access key"
-    heading.TextColor3 = Color3.fromRGB(242, 247, 253)
-    heading.TextSize = 18
-    heading.TextXAlignment = Enum.TextXAlignment.Left
-    heading.Parent = card
-
-    local helper = Instance.new("TextLabel")
-    helper.BackgroundTransparency = 1
-    helper.Position = UDim2.fromOffset(27, 147)
-    helper.Size = UDim2.new(1, -54, 0, 19)
-    helper.Font = Enum.Font.Gotham
-    helper.Text = "Verify the key to continue to the hub."
-    helper.TextColor3 = Color3.fromRGB(157, 178, 198)
-    helper.TextSize = 11
-    helper.TextXAlignment = Enum.TextXAlignment.Left
-    helper.Parent = card
-
-    local keyBox = Instance.new("TextBox")
-    keyBox.Name = "KeyInput"
-    keyBox.Position = UDim2.fromOffset(26, 178)
-    keyBox.Size = UDim2.new(1, -52, 0, 43)
-    keyBox.BackgroundColor3 = Color3.fromRGB(10, 18, 30)
-    keyBox.BorderSizePixel = 0
-    keyBox.ClearTextOnFocus = false
-    keyBox.Font = Enum.Font.Gotham
-    keyBox.PlaceholderText = "Enter key..."
-    keyBox.PlaceholderColor3 = Color3.fromRGB(112, 132, 153)
-    keyBox.Text = ""
-    keyBox.TextColor3 = Color3.fromRGB(245, 249, 255)
-    keyBox.TextSize = 14
-    keyBox.TextXAlignment = Enum.TextXAlignment.Left
-    keyBox.Parent = card
-
-    local inputPadding = Instance.new("UIPadding")
-    inputPadding.PaddingLeft = UDim.new(0, 13)
-    inputPadding.PaddingRight = UDim.new(0, 13)
-    inputPadding.Parent = keyBox
-
-    local inputCorner = Instance.new("UICorner")
-    inputCorner.CornerRadius = UDim.new(0, 10)
-    inputCorner.Parent = keyBox
-
-    local inputStroke = Instance.new("UIStroke")
-    inputStroke.Color = Color3.fromRGB(69, 102, 132)
-    inputStroke.Transparency = 0.25
-    inputStroke.Parent = keyBox
-
-    local verify = Instance.new("TextButton")
-    verify.Name = "VerifyButton"
-    verify.Position = UDim2.fromOffset(26, 231)
-    verify.Size = UDim2.new(1, -52, 0, 40)
-    verify.BackgroundColor3 = Color3.fromRGB(89, 185, 183)
-    verify.BorderSizePixel = 0
-    verify.AutoButtonColor = false
-    verify.Font = Enum.Font.GothamBold
-    verify.Text = "VERIFY  →"
-    verify.TextColor3 = Color3.fromRGB(9, 27, 39)
-    verify.TextSize = 13
-    verify.Parent = card
-
-    local verifyCorner = Instance.new("UICorner")
-    verifyCorner.CornerRadius = UDim.new(0, 10)
-    verifyCorner.Parent = verify
-
-    local status = Instance.new("TextLabel")
-    status.BackgroundTransparency = 1
-    status.Position = UDim2.fromOffset(26, 278)
-    status.Size = UDim2.new(1, -52, 0, 19)
-    status.Font = Enum.Font.GothamMedium
-    status.Text = "TEDDY is waiting for verification."
-    status.TextColor3 = Color3.fromRGB(157, 178, 198)
-    status.TextSize = 10
-    status.TextXAlignment = Enum.TextXAlignment.Center
-    status.Parent = card
-
-    local busy = false
-    local function verifyKey()
-        if busy or verified then
-            return
-        end
-        busy = true
-        verify.Text = "CHECKING..."
-
-        if keyBox.Text == ACCESS_KEY then
-            status.Text = "Access granted. Welcome to TEDDY!"
-            status.TextColor3 = Color3.fromRGB(151, 229, 178)
-            verify.Text = "ACCESS GRANTED ✓"
-            verify.BackgroundColor3 = Color3.fromRGB(132, 218, 167)
-            TweenService:Create(card, TweenInfo.new(0.22), {
-                Position = UDim2.fromScale(0.5, 0.48)
-            }):Play()
-            task.wait(0.55)
-            verified = true
-            gui:Destroy()
-        else
-            status.Text = "Invalid key. Please try again."
-            status.TextColor3 = Color3.fromRGB(255, 139, 139)
-            inputStroke.Color = Color3.fromRGB(230, 100, 110)
-            verify.Text = "VERIFY  →"
-            TweenService:Create(card, TweenInfo.new(0.06, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 3, true), {
-                Position = card.Position + UDim2.fromOffset(6, 0)
-            }):Play()
-            task.wait(0.25)
-            inputStroke.Color = Color3.fromRGB(69, 102, 132)
-        end
-        busy = false
-    end
-
-    verify.Activated:Connect(verifyKey)
-    keyBox.FocusLost:Connect(function(enterPressed)
-        if enterPressed then
-            verifyKey()
-        end
-    end)
-
-    task.spawn(function()
-        while gui.Parent do
-            bannerGradient.Rotation = (bannerGradient.Rotation + 0.15) % 360
-            task.wait(0.04)
-        end
-    end)
-
-    while not verified do
-        task.wait(0.1)
-    end
-end
-
-
 --[[
 getgenv().Configs = {
 	Team = "Pirates",
@@ -433,514 +170,294 @@ RunService.Stepped:Connect(function()
 	end
 end)
 
--- Enhanced player dashboard UI (presentation only)
+
+--// TEDDY HUB - POLAR CYBER WINTER UI
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "TEDDYHubUI"
+ScreenGui.Name = "TeddyWinterHub"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.IgnoreGuiInset = true
-ScreenGui.DisplayOrder = 50
-ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = LocalPlayer.PlayerGui
 
-local COLORS = {
-    background = Color3.fromRGB(16, 22, 34),
-    panel = Color3.fromRGB(25, 34, 49),
-    panel2 = Color3.fromRGB(31, 43, 61),
-    text = Color3.fromRGB(242, 246, 252),
-    muted = Color3.fromRGB(155, 170, 190),
-    accent = Color3.fromRGB(128, 220, 210),
-    blue = Color3.fromRGB(125, 177, 250),
-    green = Color3.fromRGB(151, 229, 178),
-    snow = Color3.fromRGB(235, 248, 255),
-}
-
-local function addCorner(parent, radius)
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, radius or 10)
-    corner.Parent = parent
-    return corner
-end
-
-local function addText(parent, text, size, color, font)
-    local label = Instance.new("TextLabel")
-    label.BackgroundTransparency = 1
-    label.Text = text or ""
-    label.TextColor3 = color or COLORS.text
-    label.TextSize = size or 14
-    label.Font = font or Enum.Font.Gotham
-    label.TextXAlignment = Enum.TextXAlignment.Left
-    label.TextYAlignment = Enum.TextYAlignment.Center
-    label.Parent = parent
-    return label
-end
-
+-- Main Window
 local frame = Instance.new("Frame")
-frame.Name = "MainPanel"
-frame.Size = UDim2.new(0, 620, 0, 282)
-frame.Position = UDim2.new(0.5, -310, 0, 58)
-frame.BackgroundColor3 = COLORS.background
+frame.Name = "MainWindow"
+frame.Size = UDim2.fromOffset(560, 155)
+frame.Position = UDim2.new(0.5, -280, 0, 55)
+frame.BackgroundColor3 = Color3.fromRGB(12, 18, 35)
 frame.BorderSizePixel = 0
 frame.ClipsDescendants = true
 frame.Parent = ScreenGui
-addCorner(frame, 16)
 
-local frameStroke = Instance.new("UIStroke")
-frameStroke.Color = Color3.fromRGB(64, 88, 116)
-frameStroke.Thickness = 1.25
-frameStroke.Transparency = 0.12
-frameStroke.Parent = frame
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 16)
 
-local header = Instance.new("Frame")
-header.Name = "Header"
-header.Size = UDim2.new(1, 0, 0, 48)
-header.BackgroundColor3 = Color3.fromRGB(34, 55, 82)
-header.BorderSizePixel = 0
-header.ClipsDescendants = true
-header.Parent = frame
-addCorner(header, 16)
-
-local headerFill = Instance.new("Frame")
-headerFill.Size = UDim2.new(1, 0, 0, 16)
-headerFill.Position = UDim2.new(0, 0, 1, -16)
-headerFill.BackgroundColor3 = Color3.fromRGB(34, 55, 82)
-headerFill.BorderSizePixel = 0
-headerFill.Parent = header
-
--- Soft animated banner gradient.
-local bannerGradient = Instance.new("UIGradient")
-bannerGradient.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(31, 50, 81)),
-    ColorSequenceKeypoint.new(0.48, Color3.fromRGB(39, 93, 112)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(61, 67, 112))
+-- Background Gradient
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 28, 55)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(35, 20, 65)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 40, 60))
 })
-bannerGradient.Rotation = 0
-bannerGradient.Parent = header
-TweenService:Create(bannerGradient, TweenInfo.new(22, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), {Rotation = 360}):Play()
+gradient.Rotation = 35
+gradient.Parent = frame
 
--- Tiny hand-built bear mark so the logo does not depend on emoji font support.
-local function makeDot(parent, size, position, color, radius)
-    local part = Instance.new("Frame")
-    part.Size = size
-    part.Position = position
-    part.BackgroundColor3 = color
-    part.BorderSizePixel = 0
-    part.ZIndex = (parent.ZIndex or 1) + 1
-    part.Parent = parent
-    addCorner(part, radius or 20)
-    return part
-end
+-- Neon Border
+local stroke = Instance.new("UIStroke")
+stroke.Thickness = 2
+stroke.Color = Color3.fromRGB(100, 225, 255)
+stroke.Transparency = 0.15
+stroke.Parent = frame
 
-local function drawBearFace(parent, scale)
-    scale = scale or 1
-    local function u(n) return math.floor(n * scale) end
-    makeDot(parent, UDim2.new(0, u(13), 0, u(13)), UDim2.new(0, u(3), 0, u(2)), Color3.fromRGB(147, 91, 58), 20)
-    makeDot(parent, UDim2.new(0, u(13), 0, u(13)), UDim2.new(0, u(20), 0, u(2)), Color3.fromRGB(147, 91, 58), 20)
-    makeDot(parent, UDim2.new(0, u(25), 0, u(24)), UDim2.new(0, u(5), 0, u(7)), Color3.fromRGB(255, 222, 174), 20)
-    makeDot(parent, UDim2.new(0, u(5), 0, u(3)), UDim2.new(0, u(7), 0, u(18)), Color3.fromRGB(246, 151, 151), 20)
-    makeDot(parent, UDim2.new(0, u(5), 0, u(3)), UDim2.new(0, u(23), 0, u(18)), Color3.fromRGB(246, 151, 151), 20)
-    makeDot(parent, UDim2.new(0, u(15), 0, u(9)), UDim2.new(0, u(10), 0, u(17)), Color3.fromRGB(255, 239, 215), 20)
-    makeDot(parent, UDim2.new(0, u(3), 0, u(3)), UDim2.new(0, u(11), 0, u(15)), Color3.fromRGB(69, 49, 43), 20)
-    makeDot(parent, UDim2.new(0, u(3), 0, u(3)), UDim2.new(0, u(21), 0, u(15)), Color3.fromRGB(69, 49, 43), 20)
-    makeDot(parent, UDim2.new(0, u(5), 0, u(3)), UDim2.new(0, u(15), 0, u(20)), Color3.fromRGB(96, 60, 51), 20)
-end
+-- Header
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1, 0, 0, 55)
+header.BackgroundColor3 = Color3.fromRGB(20, 31, 55)
+header.BackgroundTransparency = 0.15
+header.BorderSizePixel = 0
+header.Parent = frame
 
-local brandIcon = Instance.new("Frame")
-brandIcon.Size = UDim2.new(0, 36, 0, 36)
-brandIcon.Position = UDim2.new(0, 10, 0, 6)
-brandIcon.BackgroundColor3 = Color3.fromRGB(238, 190, 126)
-brandIcon.BorderSizePixel = 0
-brandIcon.ZIndex = 3
-brandIcon.Parent = header
-addCorner(brandIcon, 11)
-drawBearFace(brandIcon, 1)
+-- Teddy Logo
+local logo = Instance.new("TextLabel")
+logo.Size = UDim2.fromOffset(42, 42)
+logo.Position = UDim2.fromOffset(12, 6)
+logo.BackgroundColor3 = Color3.fromRGB(50, 100, 140)
+logo.Text = "🐻‍❄️"
+logo.TextSize = 27
+logo.Font = Enum.Font.GothamBold
+logo.Parent = header
+Instance.new("UICorner", logo).CornerRadius = UDim.new(1, 0)
 
-local brandTitle = addText(header, "TEDDY", 16, COLORS.text, Enum.Font.GothamBlack)
-brandTitle.Position = UDim2.new(0, 56, 0, 4)
-brandTitle.Size = UDim2.new(0, 130, 0, 22)
-brandTitle.ZIndex = 3
-local winterMonth = tonumber(os.date("%m"))
-local isWinter = winterMonth == 12 or winterMonth == 1 or winterMonth == 2
-local subtitleText = isWinter and "COZY WINTER  •  PLAYER HUB" or "PLAYER DASHBOARD  •  TEDDY HUB"
-local brandSubtitle = addText(header, subtitleText, 9, Color3.fromRGB(199, 224, 242), Enum.Font.GothamSemibold)
-brandSubtitle.Position = UDim2.new(0, 57, 0, 25)
-brandSubtitle.Size = UDim2.new(0, 230, 0, 14)
-brandSubtitle.ZIndex = 3
+local logoStroke = Instance.new("UIStroke")
+logoStroke.Color = Color3.fromRGB(100, 230, 255)
+logoStroke.Thickness = 1.5
+logoStroke.Parent = logo
 
--- Seasonal snowfall: enabled during Northern Hemisphere winter months.
-if isWinter then
-    local snowLayer = Instance.new("Frame")
-    snowLayer.Name = "WinterSnow"
-    snowLayer.Size = UDim2.new(1, 0, 1, 0)
-    snowLayer.BackgroundTransparency = 1
-    snowLayer.ClipsDescendants = true
-    snowLayer.ZIndex = 1
-    snowLayer.Parent = header
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.fromOffset(260, 28)
+title.Position = UDim2.fromOffset(65, 5)
+title.BackgroundTransparency = 1
+title.Text = "TEDDY HUB"
+title.TextColor3 = Color3.fromRGB(145, 235, 255)
+title.TextSize = 23
+title.Font = Enum.Font.GothamBlack
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = header
 
-    local random = Random.new()
-    for i = 1, 15 do
-        local flakeSize = random:NextInteger(2, 5)
-        local flake = Instance.new("Frame")
-        flake.Name = "Snowflake"
-        flake.Size = UDim2.new(0, flakeSize, 0, flakeSize)
-        flake.Position = UDim2.new(random:NextNumber(0, 1), 0, random:NextNumber(-1, 0), 0)
-        flake.BackgroundColor3 = COLORS.snow
-        flake.BackgroundTransparency = random:NextNumber(0.18, 0.48)
-        flake.BorderSizePixel = 0
-        flake.ZIndex = 1
-        flake.Parent = snowLayer
-        addCorner(flake, 8)
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.fromOffset(260, 17)
+subtitle.Position = UDim2.fromOffset(67, 31)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "POLAR CYBER • WINTER EDITION"
+subtitle.TextColor3 = Color3.fromRGB(255, 150, 220)
+subtitle.TextSize = 10
+subtitle.Font = Enum.Font.GothamBold
+subtitle.TextXAlignment = Enum.TextXAlignment.Left
+subtitle.Parent = header
 
-        task.spawn(function()
-            while flake.Parent do
-                local duration = random:NextNumber(3.5, 7)
-                local startX = random:NextNumber(0, 1)
-                local targetX = math.clamp(startX + random:NextNumber(-0.12, 0.12), 0, 1)
-                flake.Position = UDim2.new(startX, 0, -0.08, 0)
-                flake.BackgroundTransparency = random:NextNumber(0.15, 0.4)
-                local fall = TweenService:Create(flake, TweenInfo.new(duration, Enum.EasingStyle.Linear), {
-                    Position = UDim2.new(targetX, 0, 1.12, 0),
-                    BackgroundTransparency = 0.82
-                })
-                fall:Play()
-                fall.Completed:Wait()
-            end
-        end)
-    end
-end
+-- Online indicator
+local online = Instance.new("TextLabel")
+online.Size = UDim2.fromOffset(105, 25)
+online.Position = UDim2.new(1, -120, 0, 15)
+online.BackgroundColor3 = Color3.fromRGB(25, 75, 65)
+online.Text = "● ONLINE"
+online.TextColor3 = Color3.fromRGB(115, 255, 195)
+online.TextSize = 11
+online.Font = Enum.Font.GothamBold
+online.Parent = header
+Instance.new("UICorner", online).CornerRadius = UDim.new(1, 0)
 
-local minimizeButton = Instance.new("TextButton")
-minimizeButton.Name = "MinimizeButton"
-minimizeButton.Size = UDim2.new(0, 30, 0, 28)
-minimizeButton.Position = UDim2.new(1, -74, 0, 10)
-minimizeButton.BackgroundColor3 = COLORS.panel2
-minimizeButton.Text = "−"
-minimizeButton.TextColor3 = COLORS.text
-minimizeButton.TextSize = 20
-minimizeButton.Font = Enum.Font.GothamBold
-minimizeButton.AutoButtonColor = true
-minimizeButton.Parent = header
-addCorner(minimizeButton, 8)
-
-local hideButton = Instance.new("TextButton")
-hideButton.Name = "HideButton"
-hideButton.Size = UDim2.new(0, 30, 0, 28)
-hideButton.Position = UDim2.new(1, -38, 0, 10)
-hideButton.BackgroundColor3 = Color3.fromRGB(116, 54, 67)
-hideButton.Text = "×"
-hideButton.TextColor3 = COLORS.text
-hideButton.TextSize = 19
-hideButton.Font = Enum.Font.GothamBold
-hideButton.AutoButtonColor = true
-hideButton.Parent = header
-addCorner(hideButton, 8)
-
+-- Content
 local content = Instance.new("Frame")
-content.Name = "Content"
-content.Position = UDim2.new(0, 0, 0, 48)
-content.Size = UDim2.new(1, 0, 1, -48)
-content.BackgroundTransparency = 1
+content.Size = UDim2.new(1, -24, 0, 78)
+content.Position = UDim2.fromOffset(12, 65)
+content.BackgroundColor3 = Color3.fromRGB(20, 33, 55)
+content.BackgroundTransparency = 0.18
+content.BorderSizePixel = 0
 content.Parent = frame
+Instance.new("UICorner", content).CornerRadius = UDim.new(0, 11)
 
--- Player identity and avatar
-local avatar = Instance.new("ImageLabel")
-avatar.Name = "PlayerAvatar"
-avatar.Size = UDim2.new(0, 66, 0, 66)
-avatar.Position = UDim2.new(0, 18, 0, 12)
-avatar.BackgroundColor3 = COLORS.panel2
-avatar.BorderSizePixel = 0
-avatar.Image = ""
-avatar.Parent = content
-addCorner(avatar, 33)
-local avatarStroke = Instance.new("UIStroke")
-avatarStroke.Color = COLORS.accent
-avatarStroke.Thickness = 2
-avatarStroke.Parent = avatar
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -25, 0, 30)
+statusLabel.Position = UDim2.fromOffset(12, 8)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "❄ TEDDY IS INITIALIZING..."
+statusLabel.TextColor3 = Color3.fromRGB(150, 230, 255)
+statusLabel.TextSize = 14
+statusLabel.Font = Enum.Font.GothamBold
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Parent = content
 
-local displayName = addText(content, LocalPlayer.DisplayName or LocalPlayer.Name, 17, COLORS.text, Enum.Font.GothamBold)
-displayName.Position = UDim2.new(0, 98, 0, 12)
-displayName.Size = UDim2.new(0, 300, 0, 24)
-local username = addText(content, "@" .. LocalPlayer.Name, 12, COLORS.accent, Enum.Font.GothamMedium)
-username.Position = UDim2.new(0, 99, 0, 37)
-username.Size = UDim2.new(0, 260, 0, 18)
-local userIdLabel = addText(content, "USER ID  " .. tostring(LocalPlayer.UserId), 10, COLORS.muted, Enum.Font.Gotham)
-userIdLabel.Position = UDim2.new(0, 99, 0, 56)
-userIdLabel.Size = UDim2.new(0, 260, 0, 16)
+local timeLabel = Instance.new("TextLabel")
+timeLabel.Size = UDim2.new(1, -25, 0, 22)
+timeLabel.Position = UDim2.fromOffset(12, 40)
+timeLabel.BackgroundTransparency = 1
+timeLabel.Text = "00:00:00"
+timeLabel.TextColor3 = Color3.fromRGB(255, 170, 225)
+timeLabel.TextSize = 12
+timeLabel.Font = Enum.Font.GothamSemibold
+timeLabel.TextXAlignment = Enum.TextXAlignment.Left
+timeLabel.Parent = content
 
-local onlineBadge = Instance.new("Frame")
-onlineBadge.Size = UDim2.new(0, 102, 0, 24)
-onlineBadge.Position = UDim2.new(1, -122, 0, 28)
-onlineBadge.BackgroundColor3 = Color3.fromRGB(32, 75, 65)
-onlineBadge.BorderSizePixel = 0
-onlineBadge.Parent = content
-addCorner(onlineBadge, 12)
-local onlineDot = Instance.new("Frame")
-onlineDot.Size = UDim2.new(0, 7, 0, 7)
-onlineDot.Position = UDim2.new(0, 10, 0.5, -3)
-onlineDot.BackgroundColor3 = COLORS.green
-onlineDot.BorderSizePixel = 0
-onlineDot.Parent = onlineBadge
-addCorner(onlineDot, 4)
-local onlineText = addText(onlineBadge, "IN GAME", 9, COLORS.green, Enum.Font.GothamBold)
-onlineText.Position = UDim2.new(0, 23, 0, 0)
-onlineText.Size = UDim2.new(1, -27, 1, 0)
+-- Snow particles
+local snowContainer = Instance.new("Frame")
+snowContainer.Name = "SnowEffects"
+snowContainer.Size = UDim2.fromScale(1, 1)
+snowContainer.BackgroundTransparency = 1
+snowContainer.ClipsDescendants = true
+snowContainer.ZIndex = 5
+snowContainer.Parent = frame
 
-local function createStatCard(x, caption)
-    local card = Instance.new("Frame")
-    card.Size = UDim2.new(0, 140, 0, 58)
-    card.Position = UDim2.new(0, x, 0, 91)
-    card.BackgroundColor3 = COLORS.panel
-    card.BorderSizePixel = 0
-    card.Parent = content
-    addCorner(card, 10)
+local snowRunning = true
 
-    local captionLabel = addText(card, caption, 9, COLORS.muted, Enum.Font.GothamSemibold)
-    captionLabel.Position = UDim2.new(0, 11, 0, 7)
-    captionLabel.Size = UDim2.new(1, -18, 0, 14)
-
-    local valueLabel = addText(card, "--", 16, COLORS.text, Enum.Font.GothamBold)
-    valueLabel.Position = UDim2.new(0, 11, 0, 24)
-    valueLabel.Size = UDim2.new(1, -18, 0, 24)
-    return valueLabel
-end
-
-local levelValue = createStatCard(18, "LEVEL")
-local beliValue = createStatCard(166, "BELI")
-local fragmentsValue = createStatCard(314, "FRAGMENTS")
-local teamValue = createStatCard(462, "TEAM")
-
-local statusPanel = Instance.new("Frame")
-statusPanel.Name = "StatusPanel"
-statusPanel.Size = UDim2.new(1, -36, 0, 50)
-statusPanel.Position = UDim2.new(0, 18, 0, 160)
-statusPanel.BackgroundColor3 = COLORS.panel2
-statusPanel.BorderSizePixel = 0
-statusPanel.Parent = content
-addCorner(statusPanel, 10)
-
-local statusCaption = addText(statusPanel, "CURRENT STATUS", 8, COLORS.muted, Enum.Font.GothamBold)
-statusCaption.Position = UDim2.new(0, 12, 0, 5)
-statusCaption.Size = UDim2.new(0, 140, 0, 13)
-local statusLabel = addText(statusPanel, "initializing...", 11, COLORS.text, Enum.Font.GothamSemibold)
-statusLabel.Position = UDim2.new(0, 12, 0, 20)
-statusLabel.Size = UDim2.new(1, -160, 0, 20)
-statusLabel.TextTruncate = Enum.TextTruncate.AtEnd
-
-local timeLabel = addText(statusPanel, "--:--:--", 10, COLORS.accent, Enum.Font.GothamBold)
-timeLabel.Position = UDim2.new(1, -142, 0, 17)
-timeLabel.Size = UDim2.new(0, 130, 0, 18)
-timeLabel.TextXAlignment = Enum.TextXAlignment.Right
-
-local footer = addText(content, "RIGHT CTRL  •  SHOW / HIDE HUB     |     DRAG TOP BAR TO MOVE", 8, COLORS.muted, Enum.Font.GothamSemibold)
-footer.Position = UDim2.new(0, 19, 0, 218)
-footer.Size = UDim2.new(1, -38, 0, 15)
-footer.TextXAlignment = Enum.TextXAlignment.Center
-
--- Small reopen button remains available while the main panel is hidden.
-local reopenButton = Instance.new("TextButton")
-reopenButton.Name = "ReopenButton"
-reopenButton.Size = UDim2.new(0, 58, 0, 42)
-reopenButton.Position = UDim2.new(0, 18, 1, -64)
-reopenButton.BackgroundColor3 = COLORS.panel
-reopenButton.Text = ""
-reopenButton.Visible = false
-reopenButton.Parent = ScreenGui
-addCorner(reopenButton, 14)
-local reopenBear = Instance.new("Frame")
-reopenBear.Name = "BearLogo"
-reopenBear.Size = UDim2.new(0, 30, 0, 30)
-reopenBear.Position = UDim2.new(0.5, -15, 0.5, -15)
-reopenBear.BackgroundColor3 = Color3.fromRGB(238, 190, 126)
-reopenBear.BorderSizePixel = 0
-reopenBear.Parent = reopenButton
-addCorner(reopenBear, 10)
-drawBearFace(reopenBear, 0.82)
-local reopenStroke = Instance.new("UIStroke")
-reopenStroke.Color = COLORS.accent
-reopenStroke.Thickness = 1.5
-reopenStroke.Parent = reopenButton
-
-local isMinimized = false
-local isHidden = false
-local expandedSize = UDim2.new(0, 620, 0, 282)
-local minimizedSize = UDim2.new(0, 620, 0, 48)
-local frameScale = Instance.new("UIScale")
-frameScale.Scale = 1
-frameScale.Parent = frame
-
-local function pulsePanel()
-    TweenService:Create(frameStroke, TweenInfo.new(0.13, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-        Color = Color3.fromRGB(174, 231, 246), Transparency = 0
-    }):Play()
-    task.delay(0.15, function()
-        if frameStroke.Parent then
-            TweenService:Create(frameStroke, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                Color = Color3.fromRGB(64, 88, 116), Transparency = 0.12
-            }):Play()
-        end
-    end)
-end
-
-local function addButtonMotion(button, hoverColor)
-    local originalColor = button.BackgroundColor3
-    local scale = Instance.new("UIScale")
-    scale.Scale = 1
-    scale.Parent = button
-    button.MouseEnter:Connect(function()
-        TweenService:Create(button, TweenInfo.new(0.14), {BackgroundColor3 = hoverColor}):Play()
-    end)
-    button.MouseLeave:Connect(function()
-        TweenService:Create(button, TweenInfo.new(0.18), {BackgroundColor3 = originalColor}):Play()
-        TweenService:Create(scale, TweenInfo.new(0.12, Enum.EasingStyle.Back), {Scale = 1}):Play()
-    end)
-    button.Activated:Connect(function()
-        TweenService:Create(scale, TweenInfo.new(0.07, Enum.EasingStyle.Quad), {Scale = 0.9}):Play()
-        task.delay(0.07, function()
-            if scale.Parent then
-                TweenService:Create(scale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
-            end
-        end)
-        pulsePanel()
-    end)
-end
-
-addButtonMotion(minimizeButton, Color3.fromRGB(57, 80, 105))
-addButtonMotion(hideButton, Color3.fromRGB(153, 72, 88))
-addButtonMotion(reopenButton, Color3.fromRGB(54, 82, 103))
-
-local function toggleMinimize()
-    isMinimized = not isMinimized
-    content.Visible = not isMinimized
-    minimizeButton.Text = isMinimized and "+" or "−"
-    TweenService:Create(frame, TweenInfo.new(0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
-        Size = isMinimized and minimizedSize or expandedSize
-    }):Play()
-    pulsePanel()
-end
-
-local function setHubVisible(visible)
-    isHidden = not visible
-    if visible then
-        frame.Visible = true
-        reopenButton.Visible = false
-        frameScale.Scale = 0.94
-        TweenService:Create(frameScale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
-    else
-        reopenButton.Visible = true
-        TweenService:Create(frameScale, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Scale = 0.92}):Play()
-        task.delay(0.16, function()
-            if isHidden and frame.Parent then
-                frame.Visible = false
-            end
-        end)
-    end
-end
-
-minimizeButton.Activated:Connect(toggleMinimize)
-hideButton.Activated:Connect(function()
-    setHubVisible(false)
-end)
-reopenButton.Activated:Connect(function()
-    setHubVisible(true)
-end)
-
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-    if not gameProcessed and input.KeyCode == Enum.KeyCode.RightControl then
-        setHubVisible(isHidden)
-        pulsePanel()
-    end
-end)
-
--- Drag the hub by its header.
-local dragging = false
-local dragInput = nil
-local dragStart = nil
-local startPosition = nil
-header.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        dragging = true
-        pulsePanel()
-        dragStart = input.Position
-        startPosition = frame.Position
-        input.Changed:Connect(function()
-            if input.UserInputState == Enum.UserInputState.End then
-                dragging = false
-            end
-        end)
-    end
-end)
-header.InputChanged:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-        dragInput = input
-    end
-end)
-UserInputService.InputChanged:Connect(function(input)
-    if dragging and input == dragInput and dragStart and startPosition then
-        local delta = input.Position - dragStart
-        frame.Position = UDim2.new(
-            startPosition.X.Scale, startPosition.X.Offset + delta.X,
-            startPosition.Y.Scale, startPosition.Y.Offset + delta.Y
-        )
-    end
-end)
-
-local function formatNumber(value)
-    local number = tonumber(value)
-    if not number then
-        return tostring(value or "--")
-    end
-    local formatted = tostring(math.floor(number))
-    while true do
-        local updated, count = formatted:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
-        formatted = updated
-        if count == 0 then break end
-    end
-    return formatted
-end
-
-local function getDataValue(name)
-    local data = LocalPlayer:FindFirstChild("Data")
-    local value = data and data:FindFirstChild(name)
-    return value and value.Value or "--"
-end
-
-function SetStatus(text)
-    local status = string.lower(tostring(text))
-    if statusLabel.Text ~= status then
-        print("ui: " .. status)
-    end
-    statusLabel.Text = status
-end
-
--- Load the player's Roblox headshot thumbnail.
 task.spawn(function()
-    local ok, imageUrl = pcall(function()
-        return Players:GetUserThumbnailAsync(
-            LocalPlayer.UserId,
-            Enum.ThumbnailType.HeadShot,
-            Enum.ThumbnailSize.Size150x150
+    while snowRunning and frame.Parent do
+        local snow = Instance.new("TextLabel")
+        snow.BackgroundTransparency = 1
+        snow.Text = "❄"
+        snow.TextColor3 = Color3.fromRGB(180, 235, 255)
+        snow.TextTransparency = math.random(0, 35) / 100
+        snow.TextSize = math.random(8, 16)
+        snow.Size = UDim2.fromOffset(20, 20)
+        snow.Position = UDim2.new(math.random(), 0, -0.1, 0)
+        snow.ZIndex = 6
+        snow.Parent = snowContainer
+
+        local duration = math.random(4, 8)
+        local target = UDim2.new(
+            snow.Position.X.Scale + math.random(-10, 10) / 100,
+            0, 1.1, 0
         )
-    end)
-    if ok and imageUrl then
-        avatar.Image = imageUrl
+
+        local tween = TweenService:Create(
+            snow,
+            TweenInfo.new(duration, Enum.EasingStyle.Linear),
+            {
+                Position = target,
+                Rotation = math.random(180, 360),
+                TextTransparency = 1
+            }
+        )
+
+        tween:Play()
+        tween.Completed:Connect(function()
+            snow:Destroy()
+        end)
+
+        task.wait(0.12)
     end
 end)
 
--- Refresh player stats and local clock without changing gameplay behavior.
+-- Neon animation
 task.spawn(function()
-    while ScreenGui.Parent do
-        levelValue.Text = formatNumber(getDataValue("Level"))
-        beliValue.Text = formatNumber(getDataValue("Beli"))
-        fragmentsValue.Text = formatNumber(getDataValue("Fragments"))
-        teamValue.Text = LocalPlayer.Team and LocalPlayer.Team.Name or "None"
+    while frame.Parent do
+        TweenService:Create(
+            stroke,
+            TweenInfo.new(2, Enum.EasingStyle.Sine),
+            {Color = Color3.fromRGB(255, 125, 220)}
+        ):Play()
+        task.wait(2)
 
-        local now = os.date("*t")
-        timeLabel.Text = string.format("%02d:%02d:%02d  •  %02d/%02d/%04d", now.hour, now.min, now.sec, now.day, now.month, now.year)
+        TweenService:Create(
+            stroke,
+            TweenInfo.new(2, Enum.EasingStyle.Sine),
+            {Color = Color3.fromRGB(100, 225, 255)}
+        ):Play()
+        task.wait(2)
+    end
+end)
+
+-- Gradient animation
+task.spawn(function()
+    while frame.Parent do
+        TweenService:Create(
+            gradient,
+            TweenInfo.new(8, Enum.EasingStyle.Linear),
+            {Rotation = gradient.Rotation + 360}
+        ):Play()
+        task.wait(8)
+    end
+end)
+
+-- Clock
+task.spawn(function()
+    while frame.Parent do
+        local t = os.date("*t")
+        timeLabel.Text = string.format(
+            "❄ %02d:%02d:%02d  |  %s, %s %d, %d",
+            t.hour, t.min, t.sec,
+            os.date("%A"), os.date("%B"),
+            t.day, t.year
+        )
         task.wait(1)
     end
 end)
 
-print("TEDDY winter player hub initialized")
+-- Status function (preserved)
+function SetStatus(text)
+    local status = tostring(text)
+    if statusLabel.Text ~= status then
+        print("TEDDY: " .. status)
+    end
+    statusLabel.Text = "❄ " .. status
+end
+
+-- Draggable Window
+local dragging = false
+local dragStart
+local startPosition
+
+header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        dragging = true
+        dragStart = input.Position
+        startPosition = frame.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+
+        frame.Position = UDim2.new(
+            startPosition.X.Scale,
+            startPosition.X.Offset + delta.X,
+            startPosition.Y.Scale,
+            startPosition.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+-- Entrance animation
+frame.BackgroundTransparency = 1
+frame.Size = UDim2.fromOffset(500, 130)
+
+TweenService:Create(
+    frame,
+    TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+    {
+        Size = UDim2.fromOffset(560, 155),
+        BackgroundTransparency = 0
+    }
+):Play()
+
+print("TEDDY WINTER HUB INITIALIZED")
+
 
 pcall(function()
     assert(getrawmetatable)
