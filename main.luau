@@ -1,12 +1,4 @@
-getgenv().Configs = {
-	Team = "Pirates",
-	FixLag = true,
-	Godhuman = true,
-	Saber = true,
-	CursedDualKatana = true,
-	SkullGuitar = true,
-	RaceV3 = true
-}
+
 --[[
 getgenv().Configs = {
 	Team = "Pirates",
