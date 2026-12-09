@@ -1,4 +1,3 @@
-
 --[[
 getgenv().Configs = {
 	Team = "Pirates",
@@ -12,180 +11,6 @@ getgenv().Configs = {
 	RaceV3 = true
 }
 --]]
---// TEDDY KEY SYSTEM
-do
-    local Players = game:GetService("Players")
-    local TweenService = game:GetService("TweenService")
-
-    local player = Players.LocalPlayer
-    local playerGui = player:WaitForChild("PlayerGui")
-
-    local KEY = "TEDDY-WINTER-2026"
-    local verified = false
-    local cancelled = false
-    local busy = false
-
-    local gui = Instance.new("ScreenGui")
-    gui.Name = "TEDDY_KeySystem"
-    gui.ResetOnSpawn = false
-    gui.IgnoreGuiInset = true
-    gui.Parent = playerGui
-
-    local bg = Instance.new("Frame")
-    bg.Size = UDim2.fromScale(1, 1)
-    bg.BackgroundColor3 = Color3.fromRGB(5, 10, 24)
-    bg.BackgroundTransparency = 0.25
-    bg.Parent = gui
-
-    local card = Instance.new("Frame")
-    card.Size = UDim2.fromOffset(380, 245)
-    card.Position = UDim2.new(0.5, -190, 0.5, -122)
-    card.BackgroundColor3 = Color3.fromRGB(13, 24, 45)
-    card.Parent = bg
-
-    Instance.new("UICorner", card).CornerRadius = UDim.new(0, 16)
-
-    local keyGradient = Instance.new("UIGradient")
-    keyGradient.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(13, 35, 62)),
-        ColorSequenceKeypoint.new(0.55, Color3.fromRGB(27, 25, 60)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 42, 58))
-    })
-    keyGradient.Rotation = 35
-    keyGradient.Parent = card
-
-    local stroke = Instance.new("UIStroke", card)
-    stroke.Color = Color3.fromRGB(105, 225, 255)
-    stroke.Thickness = 2
-
-    local title = Instance.new("TextLabel")
-    title.Size = UDim2.new(1, -30, 0, 42)
-    title.Position = UDim2.fromOffset(15, 15)
-    title.BackgroundTransparency = 1
-    title.Text = "🐻‍❄️ TEDDY ACCESS"
-    title.Font = Enum.Font.GothamBold
-    title.TextSize = 23
-    title.TextColor3 = Color3.fromRGB(150, 235, 255)
-    title.Parent = card
-
-    local subtitle = Instance.new("TextLabel")
-    subtitle.Size = UDim2.new(1, -30, 0, 25)
-    subtitle.Position = UDim2.fromOffset(15, 57)
-    subtitle.BackgroundTransparency = 1
-    subtitle.Text = "POLAR CYBER • WINTER EDITION"
-    subtitle.Font = Enum.Font.Gotham
-    subtitle.TextSize = 12
-    subtitle.TextColor3 = Color3.fromRGB(255, 155, 220)
-    subtitle.Parent = card
-
-    local keyBox = Instance.new("TextBox")
-    keyBox.Size = UDim2.new(1, -40, 0, 43)
-    keyBox.Position = UDim2.fromOffset(20, 98)
-    keyBox.BackgroundColor3 = Color3.fromRGB(9, 17, 32)
-    keyBox.PlaceholderText = "Enter key here..."
-    keyBox.PlaceholderColor3 = Color3.fromRGB(120, 145, 165)
-    keyBox.Text = ""
-    keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-    keyBox.Font = Enum.Font.Gotham
-    keyBox.TextSize = 15
-    keyBox.ClearTextOnFocus = false
-    keyBox.Parent = card
-
-    Instance.new("UICorner", keyBox).CornerRadius = UDim.new(0, 9)
-
-    local verify = Instance.new("TextButton")
-    verify.Size = UDim2.new(1, -40, 0, 40)
-    verify.Position = UDim2.fromOffset(20, 153)
-    verify.BackgroundColor3 = Color3.fromRGB(91, 125, 235)
-    verify.Text = "VERIFY"
-    verify.TextColor3 = Color3.fromRGB(255, 255, 255)
-    verify.Font = Enum.Font.GothamBold
-    verify.TextSize = 14
-    verify.Parent = card
-
-    Instance.new("UICorner", verify).CornerRadius = UDim.new(0, 9)
-
-    local status = Instance.new("TextLabel")
-    status.Size = UDim2.new(1, -30, 0, 25)
-    status.Position = UDim2.fromOffset(15, 202)
-    status.BackgroundTransparency = 1
-    status.Text = "Waiting for verification..."
-    status.TextColor3 = Color3.fromRGB(170, 195, 210)
-    status.Font = Enum.Font.Gotham
-    status.TextSize = 12
-    status.Parent = card
-
-    local function checkKey()
-        if busy or verified or cancelled then
-            return
-        end
-
-        busy = true
-
-        if keyBox.Text == KEY then
-            verified = true
-            status.Text = "Access granted! Welcome to TEDDY."
-            status.TextColor3 = Color3.fromRGB(100, 255, 160)
-
-            TweenService:Create(card, TweenInfo.new(0.25), {
-                Size = UDim2.fromOffset(350, 220)
-            }):Play()
-
-            task.wait(0.3)
-            gui:Destroy()
-        else
-            status.Text = "Incorrect key. Please try again."
-            status.TextColor3 = Color3.fromRGB(255, 105, 105)
-
-            keyBox.Text = ""
-
-            TweenService:Create(stroke, TweenInfo.new(0.15), {
-                Color = Color3.fromRGB(255, 90, 90)
-            }):Play()
-
-            task.wait(0.4)
-
-            TweenService:Create(stroke, TweenInfo.new(0.2), {
-                Color = Color3.fromRGB(105, 225, 255)
-            }):Play()
-
-            busy = false
-        end
-    end
-
-    verify.Activated:Connect(checkKey)
-
-    keyBox.FocusLost:Connect(function(enterPressed)
-        if enterPressed then
-            checkKey()
-        end
-    end)
-
-    local close = Instance.new("TextButton")
-    close.Size = UDim2.fromOffset(25, 25)
-    close.Position = UDim2.new(1, -35, 0, 10)
-    close.BackgroundTransparency = 1
-    close.Text = "×"
-    close.TextColor3 = Color3.fromRGB(220, 230, 240)
-    close.TextSize = 22
-    close.Font = Enum.Font.GothamBold
-    close.Parent = card
-
-    close.Activated:Connect(function()
-        cancelled = true
-        gui:Destroy()
-    end)
-
-    while not verified and not cancelled do
-        task.wait()
-    end
-
-    if not verified then
-        return
-    end
-end
-
---// Original automation continues only after the local test key is accepted
 
 local Config = getgenv().Configs
 
@@ -345,425 +170,607 @@ RunService.Stepped:Connect(function()
 	end
 end)
 
--- Enhanced player dashboard UI (presentation only)
+--// TEDDY HUB - POLAR CYBER WINTER
+--// LOCAL TEST KEY: change this value to your own test key.
+--// NOTE: This is client-side test authentication, not secure protection.
+--// Anyone with access to this source can read the key.
+
+local TEDDY_KEY = "TEDDY-WINTER-2026"
+
+print("waiting for game...")
+repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
+print("game loaded")
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
+--// TEDDY LOCAL KEY GATE
+local function showKeyGate()
+    local playerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+    local old = playerGui:FindFirstChild("TeddyKeyGate")
+    if old then old:Destroy() end
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "TeddyKeyGate"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.DisplayOrder = 1000
+    gui.Parent = playerGui
+
+    local bg = Instance.new("Frame")
+    bg.Size = UDim2.fromScale(1, 1)
+    bg.BackgroundColor3 = Color3.fromRGB(5, 10, 22)
+    bg.BackgroundTransparency = 0.12
+    bg.Parent = gui
+
+    local panel = Instance.new("Frame")
+    panel.Size = UDim2.fromOffset(390, 285)
+    panel.Position = UDim2.new(0.5, -195, 0.5, -142)
+    panel.BackgroundColor3 = Color3.fromRGB(15, 24, 44)
+    panel.BorderSizePixel = 0
+    panel.Parent = bg
+    Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 18)
+
+    local panelStroke = Instance.new("UIStroke")
+    panelStroke.Color = Color3.fromRGB(105, 220, 255)
+    panelStroke.Thickness = 2
+    panelStroke.Parent = panel
+
+    local panelGradient = Instance.new("UIGradient")
+    panelGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(17, 38, 65)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(42, 20, 66))
+    })
+    panelGradient.Rotation = 35
+    panelGradient.Parent = panel
+
+    local logo = Instance.new("TextLabel")
+    logo.Size = UDim2.new(1, 0, 0, 54)
+    logo.Position = UDim2.fromOffset(0, 16)
+    logo.BackgroundTransparency = 1
+    logo.Text = "🐻‍❄️"
+    logo.TextSize = 38
+    logo.Font = Enum.Font.GothamBold
+    logo.Parent = panel
+
+    local heading = Instance.new("TextLabel")
+    heading.Size = UDim2.new(1, -30, 0, 32)
+    heading.Position = UDim2.fromOffset(15, 72)
+    heading.BackgroundTransparency = 1
+    heading.Text = "TEDDY KEY SYSTEM"
+    heading.TextColor3 = Color3.fromRGB(145, 235, 255)
+    heading.TextSize = 21
+    heading.Font = Enum.Font.GothamBlack
+    heading.Parent = panel
+
+    local subtitle = Instance.new("TextLabel")
+    subtitle.Size = UDim2.new(1, -30, 0, 20)
+    subtitle.Position = UDim2.fromOffset(15, 104)
+    subtitle.BackgroundTransparency = 1
+    subtitle.Text = "POLAR CYBER • LOCAL TEST MODE"
+    subtitle.TextColor3 = Color3.fromRGB(255, 155, 220)
+    subtitle.TextSize = 10
+    subtitle.Font = Enum.Font.GothamBold
+    subtitle.Parent = panel
+
+    local keyBox = Instance.new("TextBox")
+    keyBox.Size = UDim2.new(1, -44, 0, 42)
+    keyBox.Position = UDim2.fromOffset(22, 143)
+    keyBox.BackgroundColor3 = Color3.fromRGB(25, 39, 65)
+    keyBox.TextColor3 = Color3.fromRGB(240, 248, 255)
+    keyBox.PlaceholderColor3 = Color3.fromRGB(145, 163, 190)
+    keyBox.PlaceholderText = "Enter your access key..."
+    keyBox.Text = ""
+    keyBox.TextSize = 14
+    keyBox.Font = Enum.Font.Gotham
+    keyBox.ClearTextOnFocus = false
+    keyBox.Parent = panel
+    Instance.new("UICorner", keyBox).CornerRadius = UDim.new(0, 9)
+
+    local boxStroke = Instance.new("UIStroke")
+    boxStroke.Color = Color3.fromRGB(75, 145, 190)
+    boxStroke.Thickness = 1
+    boxStroke.Parent = keyBox
+
+    local status = Instance.new("TextLabel")
+    status.Size = UDim2.new(1, -40, 0, 20)
+    status.Position = UDim2.fromOffset(20, 190)
+    status.BackgroundTransparency = 1
+    status.Text = "Enter your test key to continue."
+    status.TextColor3 = Color3.fromRGB(170, 190, 215)
+    status.TextSize = 11
+    status.Font = Enum.Font.Gotham
+    status.Parent = panel
+
+    local verify = Instance.new("TextButton")
+    verify.Size = UDim2.new(1, -44, 0, 38)
+    verify.Position = UDim2.fromOffset(22, 218)
+    verify.BackgroundColor3 = Color3.fromRGB(83, 105, 230)
+    verify.Text = "VERIFY KEY"
+    verify.TextColor3 = Color3.fromRGB(255, 255, 255)
+    verify.TextSize = 13
+    verify.Font = Enum.Font.GothamBold
+    verify.AutoButtonColor = true
+    verify.Parent = panel
+    Instance.new("UICorner", verify).CornerRadius = UDim.new(0, 9)
+
+    local function checkKey()
+        if keyBox.Text == TEDDY_KEY then
+            status.Text = "✓ KEY ACCEPTED"
+            status.TextColor3 = Color3.fromRGB(110, 255, 190)
+            task.wait(0.35)
+            gui:Destroy()
+            return true
+        end
+
+        status.Text = "✕ INVALID KEY — PLEASE TRY AGAIN"
+        status.TextColor3 = Color3.fromRGB(255, 125, 155)
+        keyBox.Text = ""
+        return false
+    end
+
+    local accepted = false
+    verify.MouseButton1Click:Connect(function()
+        if checkKey() then
+            accepted = true
+        end
+    end)
+
+    keyBox.FocusLost:Connect(function(enterPressed)
+        if enterPressed and checkKey() then
+            accepted = true
+        end
+    end)
+
+    while not accepted do
+        task.wait()
+    end
+end
+
+showKeyGate()
+
+--// ORIGINAL CONFIGURATION
+local Config = getgenv().Configs
+
+local LogCache = {}
+local function LogChange(key, message)
+    if LogCache[key] ~= message then
+        LogCache[key] = message
+        print(message)
+    end
+end
+
+local TweenService = cloneref(game:GetService("TweenService"))
+local ReplicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
+local TeleportService = cloneref(game:GetService("TeleportService"))
+local Players = cloneref(game:GetService("Players"))
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
+local CoreGui = cloneref(game:GetService("CoreGui"))
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local CommF_ = ReplicatedStorage.Remotes.CommF_
+local CommE = ReplicatedStorage.Remotes.CommE
+local MaxLevel = (workspace:GetAttribute("LEVEL_CAP") or 2800)
+
+CoreGui.RobloxPromptGui.promptOverlay.ChildAdded:Connect(function(v)
+    if v.Name == "ErrorPrompt" and v:FindFirstChild("MessageArea") and v.MessageArea:FindFirstChild("ErrorFrame") then
+        ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", game.JobId)
+    end
+end)
+
+game.NetworkClient.ChildRemoved:Connect(function()
+    ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", game.JobId)
+    task.wait(5)
+    TeleportService:Teleport(game.PlaceId)
+end)
+
+TeleportService.TeleportInitFailed:Connect(function(player, result, err)
+    if result ~= Enum.TeleportResult.GameFull then
+        ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", game.JobId)
+    end
+end)
+
+if Config.WhiteScreen then
+    RunService:Set3dRenderingEnabled(false)
+    print("white screen applied")
+end
+
+if Config.FixLag then
+    pcall(function()
+        for _, v in pairs(Lighting:GetChildren()) do
+            if v:IsA("PostEffect") then
+                v.Enabled = false
+            end
+        end
+
+        local function optimize(obj)
+            if obj:IsA("BasePart") then
+                obj.Material = Enum.Material.Plastic
+                obj.Reflectance = 0
+            elseif obj:IsA("Decal") or obj:IsA("Texture") then
+                obj:Destroy()
+            elseif obj:IsA("ParticleEmitter") or obj:IsA("Trail") then
+                obj.Enabled = false
+            elseif obj:IsA("Explosion") then
+                obj.BlastPressure = 0
+                obj.BlastRadius = 0
+            end
+        end
+
+        for _, v in pairs(game:GetDescendants()) do
+            optimize(v)
+        end
+
+        game.DescendantAdded:Connect(optimize)
+        Lighting.GlobalShadows = false
+        Lighting.FogEnd = 9e9
+        Lighting.Brightness = 0
+        Lighting.EnvironmentDiffuseScale = 0
+        Lighting.EnvironmentSpecularScale = 0
+        settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+
+        for _, v in workspace.Map:GetDescendants() do
+            if v:IsA("BasePart") and v.Transparency ~= 1 then
+                v.Transparency = 1
+            end
+        end
+    end)
+    print("lag fix applied")
+end
+
+if Config.FPS then
+    setfpscap(Config.FPS)
+    print("fps cap set to " .. Config.FPS)
+end
+
+print("waiting for team...")
+
+if not LocalPlayer.Team then
+    repeat
+        task.wait()
+        CommF_:InvokeServer("SetTeam", Config.Team)
+    until LocalPlayer.Team
+end
+
+print("waiting for character...")
+repeat
+    task.wait(0.1)
+until LocalPlayer.Character
+    and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+    and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+
+print("character ready")
+print("team selected")
+
+task.wait(2.5)
+
+pcall(function()
+    require(ReplicatedStorage.Util.CameraShaker):Stop()
+end)
+
+print("camera shaker disabled")
+print("initializing...")
+
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+LocalPlayer.CharacterAdded:Connect(function(v)
+    Character = v
+    print("character respawned")
+end)
+
+pcall(function()
+    LocalPlayer.PlayerGui.ChildAdded:Connect(function(child)
+        if child.Name == "SpinnerWindow" then
+            child:Destroy()
+        end
+    end)
+
+    workspace.ChildAdded:Connect(function(df)
+        if df:IsA("Tool") then
+            df:Destroy()
+        end
+    end)
+end)
+
+task.spawn(function()
+    while true do
+        local hrp = Character:FindFirstChild("HumanoidRootPart")
+        if hrp and not hrp:FindFirstChild("fixvelo") then
+            local bv = Instance.new("BodyVelocity")
+            bv.Name = "fixvelo"
+            bv.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+            bv.Velocity = Vector3.new(0, 0, 0)
+            bv.P = 1000
+            bv.Parent = hrp
+        end
+        task.wait(0.5)
+    end
+end)
+
+RunService.Stepped:Connect(function()
+    if Character ~= nil then
+        for _, child in Character:GetDescendants() do
+            if child:IsA("BasePart") and child.CanCollide == true then
+                child.CanCollide = false
+            end
+        end
+    end
+end)
+
+--// TEDDY WINTER CYBER UI
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "TEDDY_HUB"
+ScreenGui.Name = "TeddyWinterHub"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.IgnoreGuiInset = true
-ScreenGui.DisplayOrder = 50
-ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
-
-local COLORS = {
-    background = Color3.fromRGB(9, 16, 31),
-    panel = Color3.fromRGB(17, 30, 51),
-    panel2 = Color3.fromRGB(24, 41, 66),
-    text = Color3.fromRGB(240, 248, 255),
-    muted = Color3.fromRGB(151, 177, 202),
-    accent = Color3.fromRGB(112, 225, 255),
-    blue = Color3.fromRGB(155, 119, 255),
-    green = Color3.fromRGB(117, 245, 198),
-}
-
-local function addCorner(parent, radius)
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, radius or 10)
-    corner.Parent = parent
-    return corner
-end
-
-local function addText(parent, text, size, color, font)
-    local label = Instance.new("TextLabel")
-    label.BackgroundTransparency = 1
-    label.Text = text or ""
-    label.TextColor3 = color or COLORS.text
-    label.TextSize = size or 14
-    label.Font = font or Enum.Font.Gotham
-    label.TextXAlignment = Enum.TextXAlignment.Left
-    label.TextYAlignment = Enum.TextYAlignment.Center
-    label.Parent = parent
-    return label
-end
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = LocalPlayer.PlayerGui
 
 local frame = Instance.new("Frame")
-frame.Name = "TEDDY_MainPanel"
-frame.Size = UDim2.new(0, 620, 0, 282)
-frame.Position = UDim2.new(0.5, -310, 0, 58)
-frame.BackgroundColor3 = COLORS.background
+frame.Name = "MainWindow"
+frame.Size = UDim2.fromOffset(560, 155)
+frame.Position = UDim2.new(0.5, -280, 0, 55)
+frame.BackgroundColor3 = Color3.fromRGB(12, 18, 35)
 frame.BorderSizePixel = 0
 frame.ClipsDescendants = true
 frame.Parent = ScreenGui
-addCorner(frame, 16)
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 16)
 
-local frameGradient = Instance.new("UIGradient")
-frameGradient.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(9, 25, 48)),
-    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(25, 22, 54)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(8, 39, 53))
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 28, 55)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(35, 20, 65)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 40, 60))
 })
-frameGradient.Rotation = 25
-frameGradient.Parent = frame
+gradient.Rotation = 35
+gradient.Parent = frame
 
-task.spawn(function()
-    while frame.Parent do
-        local rotate = TweenService:Create(frameGradient, TweenInfo.new(9, Enum.EasingStyle.Linear), {
-            Rotation = frameGradient.Rotation + 360
-        })
-        rotate:Play()
-        task.wait(9)
-    end
-end)
-
-local frameStroke = Instance.new("UIStroke")
-frameStroke.Color = Color3.fromRGB(105, 225, 255)
-frameStroke.Thickness = 1.25
-frameStroke.Transparency = 0.12
-frameStroke.Parent = frame
+local stroke = Instance.new("UIStroke")
+stroke.Thickness = 2
+stroke.Color = Color3.fromRGB(100, 225, 255)
+stroke.Transparency = 0.15
+stroke.Parent = frame
 
 local header = Instance.new("Frame")
-header.Name = "Header"
-header.Size = UDim2.new(1, 0, 0, 48)
-header.BackgroundColor3 = Color3.fromRGB(15, 31, 54)
+header.Size = UDim2.new(1, 0, 0, 55)
+header.BackgroundColor3 = Color3.fromRGB(20, 31, 55)
+header.BackgroundTransparency = 0.15
 header.BorderSizePixel = 0
 header.Parent = frame
-addCorner(header, 16)
-header.ClipsDescendants = true
 
--- Small winter particles in the title bar (kept away from the buttons).
-for i = 1, 7 do
-    local flake = Instance.new("TextLabel")
-    flake.Name = "TeddySnowflake" .. i
-    flake.BackgroundTransparency = 1
-    flake.Size = UDim2.fromOffset(14, 14)
-    flake.Position = UDim2.new(0.34 + (i * 0.055), 0, -0.25, 0)
-    flake.Text = (i % 2 == 0) and "❄" or "·"
-    flake.TextColor3 = Color3.fromRGB(190, 240, 255)
-    flake.TextTransparency = 0.18
-    flake.TextSize = (i % 2 == 0) and 13 or 18
-    flake.ZIndex = 2
-    flake.Parent = header
+local logo = Instance.new("TextLabel")
+logo.Size = UDim2.fromOffset(42, 42)
+logo.Position = UDim2.fromOffset(12, 6)
+logo.BackgroundColor3 = Color3.fromRGB(50, 100, 140)
+logo.Text = "🐻‍❄️"
+logo.TextSize = 27
+logo.Font = Enum.Font.GothamBold
+logo.Parent = header
+Instance.new("UICorner", logo).CornerRadius = UDim.new(1, 0)
 
-    task.spawn(function()
-        while flake.Parent do
-            flake.Position = UDim2.new(0.34 + (i * 0.055), 0, -0.25, 0)
-            flake.TextTransparency = 0.12
-            local fall = TweenService:Create(flake, TweenInfo.new(3.2 + (i % 3), Enum.EasingStyle.Linear), {
-                Position = UDim2.new(0.37 + (i * 0.055), 0, 1.1, 0),
-                TextTransparency = 1,
-                Rotation = 180
-            })
-            fall:Play()
-            fall.Completed:Wait()
-            task.wait(0.15)
-        end
-    end)
-end
+local logoStroke = Instance.new("UIStroke")
+logoStroke.Color = Color3.fromRGB(100, 230, 255)
+logoStroke.Thickness = 1.5
+logoStroke.Parent = logo
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.fromOffset(260, 28)
+title.Position = UDim2.fromOffset(65, 5)
+title.BackgroundTransparency = 1
+title.Text = "TEDDY HUB"
+title.TextColor3 = Color3.fromRGB(145, 235, 255)
+title.TextSize = 23
+title.Font = Enum.Font.GothamBlack
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = header
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.fromOffset(260, 17)
+subtitle.Position = UDim2.fromOffset(67, 31)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "POLAR CYBER • WINTER EDITION"
+subtitle.TextColor3 = Color3.fromRGB(255, 150, 220)
+subtitle.TextSize = 10
+subtitle.Font = Enum.Font.GothamBold
+subtitle.TextXAlignment = Enum.TextXAlignment.Left
+subtitle.Parent = header
+
+local online = Instance.new("TextLabel")
+online.Size = UDim2.fromOffset(105, 25)
+online.Position = UDim2.new(1, -120, 0, 15)
+online.BackgroundColor3 = Color3.fromRGB(25, 75, 65)
+online.Text = "● ONLINE"
+online.TextColor3 = Color3.fromRGB(115, 255, 195)
+online.TextSize = 11
+online.Font = Enum.Font.GothamBold
+online.Parent = header
+Instance.new("UICorner", online).CornerRadius = UDim.new(1, 0)
+
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, -24, 0, 78)
+content.Position = UDim2.fromOffset(12, 65)
+content.BackgroundColor3 = Color3.fromRGB(20, 33, 55)
+content.BackgroundTransparency = 0.18
+content.BorderSizePixel = 0
+content.Parent = frame
+Instance.new("UICorner", content).CornerRadius = UDim.new(0, 11)
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -25, 0, 30)
+statusLabel.Position = UDim2.fromOffset(12, 8)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "❄ TEDDY IS INITIALIZING..."
+statusLabel.TextColor3 = Color3.fromRGB(150, 230, 255)
+statusLabel.TextSize = 14
+statusLabel.Font = Enum.Font.GothamBold
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Parent = content
+
+local timeLabel = Instance.new("TextLabel")
+timeLabel.Size = UDim2.new(1, -25, 0, 22)
+timeLabel.Position = UDim2.fromOffset(12, 40)
+timeLabel.BackgroundTransparency = 1
+timeLabel.Text = "00:00:00"
+timeLabel.TextColor3 = Color3.fromRGB(255, 170, 225)
+timeLabel.TextSize = 12
+timeLabel.Font = Enum.Font.GothamSemibold
+timeLabel.TextXAlignment = Enum.TextXAlignment.Left
+timeLabel.Parent = content
+
+-- Snow effect
+local snowContainer = Instance.new("Frame")
+snowContainer.Name = "SnowEffects"
+snowContainer.Size = UDim2.fromScale(1, 1)
+snowContainer.BackgroundTransparency = 1
+snowContainer.ClipsDescendants = true
+snowContainer.ZIndex = 5
+snowContainer.Parent = frame
 
 task.spawn(function()
     while frame.Parent do
-        TweenService:Create(frameStroke, TweenInfo.new(1.8, Enum.EasingStyle.Sine), {
-            Color = Color3.fromRGB(255, 135, 220)
-        }):Play()
-        task.wait(1.8)
-        TweenService:Create(frameStroke, TweenInfo.new(1.8, Enum.EasingStyle.Sine), {
-            Color = Color3.fromRGB(105, 225, 255)
-        }):Play()
-        task.wait(1.8)
-    end
-end)
+        local snow = Instance.new("TextLabel")
+        snow.BackgroundTransparency = 1
+        snow.Text = "❄"
+        snow.TextColor3 = Color3.fromRGB(180, 235, 255)
+        snow.TextTransparency = math.random(0, 35) / 100
+        snow.TextSize = math.random(8, 16)
+        snow.Size = UDim2.fromOffset(20, 20)
+        snow.Position = UDim2.new(math.random(), 0, -0.1, 0)
+        snow.ZIndex = 6
+        snow.Parent = snowContainer
 
-local headerFill = Instance.new("Frame")
-headerFill.Size = UDim2.new(1, 0, 0, 16)
-headerFill.Position = UDim2.new(0, 0, 1, -16)
-headerFill.BackgroundColor3 = COLORS.panel
-headerFill.BorderSizePixel = 0
-headerFill.Parent = header
+        local duration = math.random(4, 8)
+        local target = UDim2.new(
+            snow.Position.X.Scale + math.random(-10, 10) / 100,
+            0, 1.1, 0
+        )
 
-local brandIcon = Instance.new("Frame")
-brandIcon.Size = UDim2.new(0, 32, 0, 32)
-brandIcon.Position = UDim2.new(0, 12, 0, 8)
-brandIcon.BackgroundColor3 = Color3.fromRGB(49, 111, 151)
-brandIcon.BorderSizePixel = 0
-brandIcon.Parent = header
-addCorner(brandIcon, 9)
-local brandIconText = addText(brandIcon, "❄", 19, Color3.fromRGB(235, 250, 255), Enum.Font.GothamBlack)
-brandIconText.Size = UDim2.new(1, 0, 1, 0)
-brandIconText.TextXAlignment = Enum.TextXAlignment.Center
-
-local brandTitle = addText(header, "TEDDY HUB", 16, Color3.fromRGB(150, 235, 255), Enum.Font.GothamBlack)
-brandTitle.Position = UDim2.new(0, 54, 0, 5)
-brandTitle.Size = UDim2.new(0, 120, 0, 20)
-local brandSubtitle = addText(header, "POLAR CYBER • WINTER EDITION", 9, Color3.fromRGB(255, 155, 220), Enum.Font.GothamSemibold)
-brandSubtitle.Position = UDim2.new(0, 55, 0, 25)
-brandSubtitle.Size = UDim2.new(0, 190, 0, 14)
-
-local minimizeButton = Instance.new("TextButton")
-minimizeButton.Name = "MinimizeButton"
-minimizeButton.Size = UDim2.new(0, 30, 0, 28)
-minimizeButton.Position = UDim2.new(1, -74, 0, 10)
-minimizeButton.BackgroundColor3 = COLORS.panel2
-minimizeButton.Text = "−"
-minimizeButton.TextColor3 = COLORS.text
-minimizeButton.TextSize = 20
-minimizeButton.Font = Enum.Font.GothamBold
-minimizeButton.AutoButtonColor = true
-minimizeButton.Parent = header
-addCorner(minimizeButton, 8)
-
-local hideButton = Instance.new("TextButton")
-hideButton.Name = "HideButton"
-hideButton.Size = UDim2.new(0, 30, 0, 28)
-hideButton.Position = UDim2.new(1, -38, 0, 10)
-hideButton.BackgroundColor3 = Color3.fromRGB(116, 54, 67)
-hideButton.Text = "×"
-hideButton.TextColor3 = COLORS.text
-hideButton.TextSize = 19
-hideButton.Font = Enum.Font.GothamBold
-hideButton.AutoButtonColor = true
-hideButton.Parent = header
-addCorner(hideButton, 8)
-
-local content = Instance.new("Frame")
-content.Name = "Content"
-content.Position = UDim2.new(0, 0, 0, 48)
-content.Size = UDim2.new(1, 0, 1, -48)
-content.BackgroundTransparency = 1
-content.Parent = frame
-
--- Player identity and avatar
-local avatar = Instance.new("ImageLabel")
-avatar.Name = "PlayerAvatar"
-avatar.Size = UDim2.new(0, 66, 0, 66)
-avatar.Position = UDim2.new(0, 18, 0, 12)
-avatar.BackgroundColor3 = COLORS.panel2
-avatar.BorderSizePixel = 0
-avatar.Image = ""
-avatar.Parent = content
-addCorner(avatar, 33)
-local avatarStroke = Instance.new("UIStroke")
-avatarStroke.Color = COLORS.accent
-avatarStroke.Thickness = 2
-avatarStroke.Parent = avatar
-
-local displayName = addText(content, LocalPlayer.DisplayName or LocalPlayer.Name, 17, COLORS.text, Enum.Font.GothamBold)
-displayName.Position = UDim2.new(0, 98, 0, 12)
-displayName.Size = UDim2.new(0, 300, 0, 24)
-local username = addText(content, "@" .. LocalPlayer.Name, 12, COLORS.accent, Enum.Font.GothamMedium)
-username.Position = UDim2.new(0, 99, 0, 37)
-username.Size = UDim2.new(0, 260, 0, 18)
-local userIdLabel = addText(content, "USER ID  " .. tostring(LocalPlayer.UserId), 10, COLORS.muted, Enum.Font.Gotham)
-userIdLabel.Position = UDim2.new(0, 99, 0, 56)
-userIdLabel.Size = UDim2.new(0, 260, 0, 16)
-
-local onlineBadge = Instance.new("Frame")
-onlineBadge.Size = UDim2.new(0, 102, 0, 24)
-onlineBadge.Position = UDim2.new(1, -122, 0, 28)
-onlineBadge.BackgroundColor3 = Color3.fromRGB(32, 75, 65)
-onlineBadge.BorderSizePixel = 0
-onlineBadge.Parent = content
-addCorner(onlineBadge, 12)
-local onlineDot = Instance.new("Frame")
-onlineDot.Size = UDim2.new(0, 7, 0, 7)
-onlineDot.Position = UDim2.new(0, 10, 0.5, -3)
-onlineDot.BackgroundColor3 = COLORS.green
-onlineDot.BorderSizePixel = 0
-onlineDot.Parent = onlineBadge
-addCorner(onlineDot, 4)
-local onlineText = addText(onlineBadge, "IN GAME", 9, COLORS.green, Enum.Font.GothamBold)
-onlineText.Position = UDim2.new(0, 23, 0, 0)
-onlineText.Size = UDim2.new(1, -27, 1, 0)
-
-local function createStatCard(x, caption)
-    local card = Instance.new("Frame")
-    card.Size = UDim2.new(0, 140, 0, 58)
-    card.Position = UDim2.new(0, x, 0, 91)
-    card.BackgroundColor3 = COLORS.panel
-    card.BorderSizePixel = 0
-    card.Parent = content
-    addCorner(card, 10)
-
-    local captionLabel = addText(card, caption, 9, COLORS.muted, Enum.Font.GothamSemibold)
-    captionLabel.Position = UDim2.new(0, 11, 0, 7)
-    captionLabel.Size = UDim2.new(1, -18, 0, 14)
-
-    local valueLabel = addText(card, "--", 16, COLORS.text, Enum.Font.GothamBold)
-    valueLabel.Position = UDim2.new(0, 11, 0, 24)
-    valueLabel.Size = UDim2.new(1, -18, 0, 24)
-    return valueLabel
-end
-
-local levelValue = createStatCard(18, "LEVEL")
-local beliValue = createStatCard(166, "BELI")
-local fragmentsValue = createStatCard(314, "FRAGMENTS")
-local teamValue = createStatCard(462, "TEAM")
-
-local statusPanel = Instance.new("Frame")
-statusPanel.Name = "StatusPanel"
-statusPanel.Size = UDim2.new(1, -36, 0, 50)
-statusPanel.Position = UDim2.new(0, 18, 0, 160)
-statusPanel.BackgroundColor3 = COLORS.panel2
-statusPanel.BorderSizePixel = 0
-statusPanel.Parent = content
-addCorner(statusPanel, 10)
-
-local statusCaption = addText(statusPanel, "CURRENT STATUS", 8, COLORS.muted, Enum.Font.GothamBold)
-statusCaption.Position = UDim2.new(0, 12, 0, 5)
-statusCaption.Size = UDim2.new(0, 140, 0, 13)
-local statusLabel = addText(statusPanel, "initializing...", 11, COLORS.text, Enum.Font.GothamSemibold)
-statusLabel.Position = UDim2.new(0, 12, 0, 20)
-statusLabel.Size = UDim2.new(1, -160, 0, 20)
-statusLabel.TextTruncate = Enum.TextTruncate.AtEnd
-
-local timeLabel = addText(statusPanel, "--:--:--", 10, COLORS.accent, Enum.Font.GothamBold)
-timeLabel.Position = UDim2.new(1, -142, 0, 17)
-timeLabel.Size = UDim2.new(0, 130, 0, 18)
-timeLabel.TextXAlignment = Enum.TextXAlignment.Right
-
-local footer = addText(content, "RightCtrl  •  Toggle Hub     |     Drag the top bar to move", 9, COLORS.muted, Enum.Font.Gotham)
-footer.Position = UDim2.new(0, 19, 0, 218)
-footer.Size = UDim2.new(1, -38, 0, 15)
-footer.TextXAlignment = Enum.TextXAlignment.Center
-
--- Small reopen button remains available while the main panel is hidden.
-local reopenButton = Instance.new("TextButton")
-reopenButton.Name = "ReopenButton"
-reopenButton.Size = UDim2.new(0, 58, 0, 42)
-reopenButton.Position = UDim2.new(0, 18, 1, -64)
-reopenButton.BackgroundColor3 = COLORS.panel
-reopenButton.Text = "🐻"
-reopenButton.TextColor3 = COLORS.accent
-reopenButton.TextSize = 18
-reopenButton.Font = Enum.Font.GothamBlack
-reopenButton.Visible = false
-reopenButton.Parent = ScreenGui
-addCorner(reopenButton, 12)
-local reopenStroke = Instance.new("UIStroke")
-reopenStroke.Color = COLORS.accent
-reopenStroke.Thickness = 1.5
-reopenStroke.Parent = reopenButton
-
-local isMinimized = false
-local isHidden = false
-local expandedSize = UDim2.new(0, 620, 0, 282)
-local minimizedSize = UDim2.new(0, 620, 0, 48)
-
-local function toggleMinimize()
-    isMinimized = not isMinimized
-    content.Visible = not isMinimized
-    minimizeButton.Text = isMinimized and "+" or "−"
-    frame.Size = isMinimized and minimizedSize or expandedSize
-end
-
-local function setHubVisible(visible)
-    isHidden = not visible
-    frame.Visible = visible
-    reopenButton.Visible = not visible
-end
-
-minimizeButton.Activated:Connect(toggleMinimize)
-hideButton.Activated:Connect(function()
-    setHubVisible(false)
-end)
-reopenButton.Activated:Connect(function()
-    setHubVisible(true)
-end)
-
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-    if not gameProcessed and input.KeyCode == Enum.KeyCode.RightControl then
-        setHubVisible(isHidden)
-    end
-end)
-
--- Drag the hub by its header.
-local dragging = false
-local dragInput = nil
-local dragStart = nil
-local startPosition = nil
-header.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        dragging = true
-        dragStart = input.Position
-        startPosition = frame.Position
-        input.Changed:Connect(function()
-            if input.UserInputState == Enum.UserInputState.End then
-                dragging = false
-            end
+        local tween = TweenService:Create(
+            snow,
+            TweenInfo.new(duration, Enum.EasingStyle.Linear),
+            {
+                Position = target,
+                Rotation = math.random(180, 360),
+                TextTransparency = 1
+            }
+        )
+        tween:Play()
+        tween.Completed:Connect(function()
+            snow:Destroy()
         end)
-    end
-end)
-header.InputChanged:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-        dragInput = input
-    end
-end)
-UserInputService.InputChanged:Connect(function(input)
-    if dragging and input == dragInput and dragStart and startPosition then
-        local delta = input.Position - dragStart
-        frame.Position = UDim2.new(
-            startPosition.X.Scale, startPosition.X.Offset + delta.X,
-            startPosition.Y.Scale, startPosition.Y.Offset + delta.Y
-        )
+        task.wait(0.12)
     end
 end)
 
-local function formatNumber(value)
-    local number = tonumber(value)
-    if not number then
-        return tostring(value or "--")
-    end
-    local formatted = tostring(math.floor(number))
-    while true do
-        local updated, count = formatted:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
-        formatted = updated
-        if count == 0 then break end
-    end
-    return formatted
-end
-
-local function getDataValue(name)
-    local data = LocalPlayer:FindFirstChild("Data")
-    local value = data and data:FindFirstChild(name)
-    return value and value.Value or "--"
-end
-
-function SetStatus(text)
-    local status = string.lower(tostring(text))
-    if statusLabel.Text ~= status then
-        print("ui: " .. status)
-    end
-    statusLabel.Text = status
-end
-
--- Load the player's Roblox headshot thumbnail.
+-- Neon border animation
 task.spawn(function()
-    local ok, imageUrl = pcall(function()
-        return Players:GetUserThumbnailAsync(
-            LocalPlayer.UserId,
-            Enum.ThumbnailType.HeadShot,
-            Enum.ThumbnailSize.Size150x150
-        )
-    end)
-    if ok and imageUrl then
-        avatar.Image = imageUrl
+    while frame.Parent do
+        TweenService:Create(
+            stroke,
+            TweenInfo.new(2, Enum.EasingStyle.Sine),
+            {Color = Color3.fromRGB(255, 125, 220)}
+        ):Play()
+        task.wait(2)
+
+        TweenService:Create(
+            stroke,
+            TweenInfo.new(2, Enum.EasingStyle.Sine),
+            {Color = Color3.fromRGB(100, 225, 255)}
+        ):Play()
+        task.wait(2)
     end
 end)
 
--- Refresh player stats and local clock without changing gameplay behavior.
+-- Gradient animation
 task.spawn(function()
-    while ScreenGui.Parent do
-        levelValue.Text = formatNumber(getDataValue("Level"))
-        beliValue.Text = formatNumber(getDataValue("Beli"))
-        fragmentsValue.Text = formatNumber(getDataValue("Fragments"))
-        teamValue.Text = LocalPlayer.Team and LocalPlayer.Team.Name or "None"
+    while frame.Parent do
+        TweenService:Create(
+            gradient,
+            TweenInfo.new(8, Enum.EasingStyle.Linear),
+            {Rotation = gradient.Rotation + 360}
+        ):Play()
+        task.wait(8)
+    end
+end)
 
-        local now = os.date("*t")
-        timeLabel.Text = string.format("%02d:%02d:%02d  •  %02d/%02d/%04d", now.hour, now.min, now.sec, now.day, now.month, now.year)
+-- Clock
+task.spawn(function()
+    while frame.Parent do
+        local t = os.date("*t")
+        timeLabel.Text = string.format(
+            "❄ %02d:%02d:%02d  |  %s, %s %d, %d",
+            t.hour, t.min, t.sec,
+            os.date("%A"), os.date("%B"),
+            t.day, t.year
+        )
         task.wait(1)
     end
 end)
 
-print("TEDDY HUB • POLAR CYBER WINTER initialized")
+-- Status function
+function SetStatus(text)
+    local status = tostring(text)
+    if statusLabel.Text ~= status then
+        print("TEDDY: " .. status)
+    end
+    statusLabel.Text = "❄ " .. status
+end
+
+-- Draggable window
+local dragging = false
+local dragStart
+local startPosition
+
+header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPosition = frame.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        frame.Position = UDim2.new(
+            startPosition.X.Scale,
+            startPosition.X.Offset + delta.X,
+            startPosition.Y.Scale,
+            startPosition.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+-- Entrance animation
+frame.BackgroundTransparency = 1
+frame.Size = UDim2.fromOffset(500, 130)
+
+TweenService:Create(
+    frame,
+    TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+    {
+        Size = UDim2.fromOffset(560, 155),
+        BackgroundTransparency = 0
+    }
+):Play()
+
+print("TEDDY WINTER HUB INITIALIZED")
+
 
 pcall(function()
     assert(getrawmetatable)
@@ -2498,4 +2505,1509 @@ local function DoRaceV3()
             LogChange("race_v3_stage", "race v3: farming sea beasts")
             SetStatus("race v3 | farming sea beasts")
 			repeat
-				Seabe
+				Seabeast()
+				task.wait(1)
+				CommF_:InvokeServer("Wenlocktoad", "3")
+			until GetRaceGrade() == "V3" or not string.find(race, "Fish")
+		end
+	elseif check == 2 then
+        LogChange("race_v3_stage", "race v3: completing trial")
+        SetStatus("race v3 | completing trial")
+		CommF_:InvokeServer("Wenlocktoad", "3")
+    else
+        LogChange("race_v3_stage", "race v3: waiting for trial")
+        SetStatus("race v3 | waiting for trial")
+	end
+end
+
+local Travel = {
+	Sea1 = function()
+		if not World.Sea1() then
+			while true do
+				CommF_:InvokeServer("TravelMain")
+				task.wait(10)
+			end
+		end
+	end,
+	Sea2 = function()
+		if not World.Sea2() then
+			while true do
+				CommF_:InvokeServer("TravelDressrosa")
+				task.wait(10)
+			end
+		end
+	end,
+	Sea3 = function()
+		if not World.Sea3() then
+			while true do
+				CommF_:InvokeServer("TravelZou")
+				task.wait(10)
+			end
+		end
+	end
+}
+
+local function GetGodHuman()
+    LogChange("godhuman", "godhuman: checking requirements")
+	local check = CommF_:InvokeServer("BuyGodhuman", true)
+	if check ~= 0 and check ~= 1 then
+		for i, v in {"Dragon Scale", "Fish Tail", "Mystic Droplet", "Magma Ore"} do
+			local max = 0
+			if (i % 2) > 0 then
+				max = 10
+			else
+				max = 20
+			end
+			if GetMaterial(v) < max then
+                LogChange("godhuman_material", "godhuman: " .. string.lower(v) .. " " .. tostring(GetMaterial(v)) .. "/" .. tostring(max))
+				if (i == 1 or i == 2) and not World.Sea3() then
+					Travel.Sea3()
+				elseif (i == 3 or i == 4) and not World.Sea2() then
+					Travel.Sea2()
+				end
+				repeat
+					FarmMaterial(v)
+					task.wait(0.2)
+				until GetMaterial(v) >= max
+			end
+		end
+        LogChange("godhuman_stage", "godhuman: traveling to buyer")
+        SetStatus("godhuman | traveling to buyer")
+		Travel.Sea3()
+		TweenToMeleeBuyer("Godhuman")
+        LogChange("godhuman_stage", "godhuman: purchasing style")
+        SetStatus("godhuman | purchasing style")
+		CommF_:InvokeServer("BuyGodhuman", true)
+		CommF_:InvokeServer("BuyGodhuman")
+	else
+        LogChange("godhuman_stage", "godhuman: purchasing style")
+        SetStatus("godhuman | purchasing style")
+		Travel.Sea3()
+		TweenToMeleeBuyer("Godhuman")
+		CommF_:InvokeServer("BuyGodhuman")
+	end
+end
+
+local function GetSaber()
+    LogChange("saber", "saber: checking progress")
+	Travel.Sea1()
+	CommF_:InvokeServer("AbandonQuest")
+	local data = CommF_:InvokeServer("ProQuestProgress")
+	if data.UsedRelic == false then
+        LogChange("saber_stage", "saber: solving jungle puzzle")
+        SetStatus("saber | solving jungle puzzle")
+		while not (workspace.Map:FindFirstChild("Jungle") and workspace.Map.Jungle:FindFirstChild("QuestPlates") and workspace.Map.Jungle.QuestPlates:FindFirstChild("Door")) do
+			task.wait()
+			Tween(CFrame.new(-1254.25439453125, 18.39460563659668, 342.31976318359375), 350)
+		end
+		if workspace.Map.Jungle.QuestPlates.Door.Transparency == 0 then
+            LogChange("saber_stage", "saber: activating jungle plates")
+            SetStatus("saber | activating jungle plates")
+			for _, v in workspace.Map.Jungle.QuestPlates:GetChildren() do
+				if v:IsA("Model") and string.find(v.Name, "Plate") then
+					firetouchinterest(v.Button, Character.HumanoidRootPart, 1)
+					firetouchinterest(v.Button, Character.HumanoidRootPart, 0)
+				end
+			end
+		else
+			if data.UsedTorch == false then
+                LogChange("saber_stage", "saber: collecting torch")
+                SetStatus("saber | collecting torch")
+				if LocalPlayer.Backpack:FindFirstChild("Torch") or Character:FindFirstChild("Torch") then
+					CommF_:InvokeServer("ProQuestProgress", "DestroyTorch")
+				else
+					CommF_:InvokeServer("ProQuestProgress", "GetTorch")
+				end
+			else
+				if data.UsedCup then
+					if data.TalkedSon and data.KilledMob then
+                        LogChange("saber_stage", "saber: placing relic")
+                        SetStatus("saber | placing relic")
+						if not data.UsedRelic then
+							CommF_:InvokeServer("ProQuestProgress", "RichSon")
+							if not Character:FindFirstChild("Relic") then
+								Character.Humanoid:EquipTool(LocalPlayer.Backpack:FindFirstChild("Relic"))
+							end
+							CommF_:InvokeServer("ProQuestProgress", "PlaceRelic")
+						end
+					elseif data.TalkedSon == false then
+                        LogChange("saber_stage", "saber: talking to rich son")
+                        SetStatus("saber | talking to rich son")
+						CommF_:InvokeServer("ProQuestProgress", "RichSon")
+					elseif data.KilledMob == false then
+                        LogChange("saber_stage", "saber: defeating mob leader")
+                        SetStatus("saber | defeating mob leader")
+						if CheckMonster("Mob Leader") then
+							KillMonster("Mob Leader")
+						end
+					end
+				else
+                    LogChange("saber_stage", "saber: filling cup")
+                    SetStatus("saber | filling cup")
+					CommF_:InvokeServer("ProQuestProgress", "GetCup")
+					if not Character:FindFirstChild("Cup") then
+						Character.Humanoid:EquipTool(LocalPlayer.Backpack:FindFirstChild("Cup"))
+					end
+					CommF_:InvokeServer("ProQuestProgress", "FillCup", Character.Cup)
+					CommF_:InvokeServer("ProQuestProgress", "SickMan")
+				end
+			end
+		end
+	else
+        LogChange("saber_stage", "saber: fighting saber expert")
+        SetStatus("saber | fighting saber expert")
+		if CheckMonster("Saber Expert") then
+			KillMonster("Saber Expert")
+		else
+			Tween( ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder["Saber Expert"].CFrame * CFrame.new(0, 25, 0), 350 )
+		end
+	end
+end
+
+local function DoBartiloQuest()
+    LogChange("bartilo", "bartilo: checking progress")
+	if not World.Sea2() then
+        LogChange("bartilo_travel", "bartilo: traveling to sea 2")
+        SetStatus("bartilo | traveling to sea 2")
+		while true do
+			CommF_:InvokeServer("TravelDressrosa")
+			task.wait(7.5)
+		end
+	end
+	local function CheckKilledBanit()
+		return CommF_:InvokeServer("BartiloQuestProgress").KilledBandits
+	end
+	local data = CommF_:InvokeServer("BartiloQuestProgress", "Bartilo")
+	if CheckKilledBanit() == false then
+        LogChange("bartilo_stage", "bartilo: farming swan pirates")
+        SetStatus("bartilo | farming swan pirates")
+		repeat
+			if QuestController.CurrentQuestName ~= "BartiloQuest" then
+				CommF_:InvokeServer("StartQuest", "BartiloQuest", 1)
+			end
+			if workspace.Enemies:FindFirstChild("Swan Pirate") then
+				for _, v in workspace.Enemies:GetChildren() do
+					if v.Name == "Swan Pirate" and v:FindFirstChildOfClass("Humanoid") and v.Humanoid.Health > 0 and v.PrimaryPart then
+						repeat
+							task.wait()
+							if not v or not v.PrimaryPart or not v:FindFirstChildOfClass("Humanoid") or v.Humanoid.Health <= 0 then
+								break
+							end
+							Tween(v.PrimaryPart.Position + Vector3.new(0, 20, 10), 350)
+							if LocalPlayer:DistanceFromCharacter(v.PrimaryPart.Position) <= 200 then
+								Tween(v.PrimaryPart.Position + Vector3.new(0, 20, 10), math.huge)
+								EquipWeapon()
+								BringMob(v.Name)
+								Attack()
+							end
+						until not v or not v.PrimaryPart or v.Humanoid.Health <= 0
+					end
+				end
+			else
+				Tween(CFrame.new(932.624451, 156.106079, 1180.27466), 350).Completed:Wait()
+			end
+		until CheckKilledBanit()
+	elseif data == 1 then
+        LogChange("bartilo_stage", "bartilo: defeating jeremy")
+        SetStatus("bartilo | defeating jeremy")
+		if CheckMonster("Jeremy") then
+			KillMonster("Jeremy")
+		else
+			Tween(Vector3.new(2129, 469, 779), 300).Completed:Wait()
+		end
+	elseif data == 2 then
+		for i = 1, 8 do
+            LogChange("bartilo_plate", "bartilo: activating plate " .. tostring(i) .. "/8")
+            SetStatus("bartilo | activating plate " .. tostring(i) .. "/8")
+			firetouchinterest(workspace.Map.Dressrosa.BartiloPlates["Plate" .. i], Character.PrimaryPart, 0)
+			task.wait(0.1)
+			firetouchinterest(workspace.Map.Dressrosa.BartiloPlates["Plate" .. i], Character.PrimaryPart, 1)
+		end
+	end
+end
+local function CheckDataLevel()
+	local lv = LocalPlayer.Data.Level.Value
+	if lv < 10 then
+		return 1
+	elseif lv < 70 then
+		return 2
+	elseif lv < 120 then
+		return 3
+	else
+		return 4
+	end
+end
+local function FarmLevelLogic()
+	local levelData = CheckDataLevel()
+    LogChange("farm_band", "farm: level band " .. tostring(levelData))
+	if levelData == 2 then
+        LogChange("farm_target", "farm: targeting shanda")
+        SetStatus("farm | targeting shanda | lv " .. tostring(LocalPlayer.Data.Level.Value))
+		local foundMob = false
+		for _, v in {workspace.Enemies, ReplicatedStorage} do
+			for _, v2 in v:GetChildren() do
+				if v2:IsA("Model") then
+					local hrp = v2:FindFirstChild("HumanoidRootPart") or v2.PrimaryPart
+					if v2.Name == "Shanda" and hrp and v2:FindFirstChildOfClass("Humanoid") and v2:FindFirstChildOfClass("Humanoid").Health > 0 then
+						foundMob = true
+						repeat
+							task.wait()
+							local t = Tween(hrp.Position + Vector3.new(0, 20, 5), 350)
+							if LocalPlayer:DistanceFromCharacter(hrp.Position) <= 160 then
+								if t then
+									t:Cancel()
+								end
+								Tween(hrp.Position + Vector3.new(0, 20, 5), math.huge)
+								if LocalPlayer:DistanceFromCharacter(hrp.Position) <= 40 then
+									BringMob(v2.Name)
+									EquipWeapon()
+									Attack()
+								end
+							end
+						until not v2 or not v2:FindFirstChildOfClass("Humanoid") or v2.Humanoid.Health == 0
+						pcall(function()
+							v2:Destroy()
+						end)
+						if not CheckMonster("Shanda") then
+							break
+						end
+					end
+				end
+			end
+			if foundMob then
+				break
+			end
+		end
+		if not foundMob then
+			local n = ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder:FindFirstChild("Shanda")
+			if n then
+				Tween(n:GetPivot().Position + Vector3.new(0, 25, 0), 350).Completed:Wait()
+			end
+		end
+	elseif levelData == 3 then
+        LogChange("farm_target", "farm: targeting god's guard")
+        SetStatus("farm | targeting god's guard | lv " .. tostring(LocalPlayer.Data.Level.Value))
+		local foundMob = false
+		for _, v in {workspace.Enemies, ReplicatedStorage} do
+			for _, v2 in v:GetChildren() do
+				if v2:IsA("Model") then
+					local hrp = v2:FindFirstChild("HumanoidRootPart") or v2.PrimaryPart
+					if v2.Name == "God's Guard" and hrp and v2:FindFirstChildOfClass("Humanoid") and v2:FindFirstChildOfClass("Humanoid").Health > 0 then
+						foundMob = true
+						repeat
+							task.wait()
+							local t = Tween(hrp.Position + Vector3.new(0, 25, 5), 350)
+							if LocalPlayer:DistanceFromCharacter(hrp.Position) <= 160 then
+								if t then
+									t:Cancel()
+								end
+								Tween(hrp.Position + Vector3.new(0, 25, 5), math.huge)
+								if LocalPlayer:DistanceFromCharacter(hrp.Position) <= 40 then
+									BringMob(v2.Name)
+									EquipWeapon()
+									Attack()
+								end
+							end
+						until not v2
+							or not v2.Parent
+							or not v2:FindFirstChildOfClass("Humanoid")
+							or v2:FindFirstChildOfClass("Humanoid").Health <= 0
+							or not v2.Name:find("God's Guard")
+						pcall(function()
+							v2:Destroy()
+						end)
+						if not CheckMonster("God's Guard") then
+							break
+						end
+					end
+				end
+			end
+			if foundMob then
+				break
+			end
+		end
+		if not foundMob then
+			local n = ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder:FindFirstChild("God's Guard")
+			if n then
+				Tween(n:GetPivot().Position + Vector3.new(0, 25, 0), 350).Completed:Wait()
+			end
+		end
+	elseif levelData == 4 or levelData == 1 then
+		if GetMonsterName() then
+            LogChange("farm_target", "farm: targeting quest mob")
+            SetStatus("farm | targeting quest mob | lv " .. tostring(LocalPlayer.Data.Level.Value))
+			for _, v2 in {workspace.Enemies, ReplicatedStorage} do
+				for _, v in v2:GetChildren() do
+					if v.Name == GetMonsterName() and v.PrimaryPart and v:FindFirstChildOfClass("Humanoid") and v:FindFirstChildOfClass("Humanoid").Health > 0 then
+						local startKillThisNPC = tick()
+						repeat
+							task.wait()
+							TakeQuest()
+							local t = Tween(v:GetPivot().Position + Vector3.new(0, 20, 5), 350)
+							if LocalPlayer:DistanceFromCharacter(v:GetPivot().Position) <= 160 then
+								if t then
+									t:Cancel()
+								end
+								Tween(v:GetPivot().Position + Vector3.new(0, 20, 5), math.huge)
+								if LocalPlayer:DistanceFromCharacter(v:GetPivot().Position) <= 40 then
+									BringMob(v.Name)
+									EquipWeapon()
+									Attack()
+								end
+							end
+						until not v
+							or not v.PrimaryPart
+							or not v:FindFirstChildOfClass("Humanoid")
+							or v:FindFirstChildOfClass("Humanoid").Health <= 0
+							or v.Name ~= GetMonsterName()
+							or (tick() - startKillThisNPC) >= 90
+						pcall(function()
+							v:Destroy()
+						end)
+						if not CheckMonster(GetMonsterName()) then
+							break
+						end
+					end
+				end
+			end
+		else
+            LogChange("farm_target", "farm: waiting for quest mob")
+            SetStatus("farm | waiting for quest mob | lv " .. tostring(LocalPlayer.Data.Level.Value))
+			TakeQuest()
+			for _, v in {ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder, workspace._WorldOrigin.EnemySpawns} do
+				for _, v2 in v:GetChildren() do
+					if not v2.Name:find("Boss") and QuestController.CurrentQuest == v2.Name then
+						repeat task.wait()
+							Tween(v2:GetPivot().Position + Vector3.new(0, 25, 0), 350)
+						until GetMonsterName()
+						break
+					end
+				end
+			end
+			task.wait(0.25)
+		end
+	end
+end
+
+boneNPCs = {
+	"Reborn Skeleton",
+	"Living Zombie",
+	"Demonic Soul",
+	"Posessed Mummy",
+}
+local function FarmBoneLogic()
+    LogChange("bone_farm", "bone: searching for mobs")
+	local mob = nil
+	local min = math.huge
+	for _, v in workspace.Enemies:GetChildren() do
+		if v.PrimaryPart and v:FindFirstChildOfClass("Humanoid") and v.Humanoid.Health > 0 and table.find(boneNPCs, v.Name) then
+			local dist = LocalPlayer:DistanceFromCharacter(v.PrimaryPart.Position)
+			if dist < min then
+				min = dist
+				mob = v
+			end
+		end
+	end
+	if mob and mob.PrimaryPart and mob:FindFirstChildOfClass("Humanoid") and mob:FindFirstChildOfClass("Humanoid").Health > 0 then
+        LogChange("bone_target", "bone: farming " .. string.lower(mob.Name))
+        SetStatus("bone farm | " .. string.lower(mob.Name))
+		TakeQuestBone(mob.Name)
+		startKillThisNPC = tick()
+		repeat
+			task.wait()
+			Tween(mob.PrimaryPart.CFrame * CFrame.new(0, 15, 5), 350)
+			if LocalPlayer:DistanceFromCharacter(mob.PrimaryPart.Position) <= 210 then
+				Tween(mob.PrimaryPart.CFrame * CFrame.new(0, 15, 5), math.huge)
+				if LocalPlayer:DistanceFromCharacter(mob.PrimaryPart.Position) <= 30 then
+					BringMob(mob.Name)
+					EquipWeapon()
+					Attack()
+				end
+			end
+		until not mob or not mob.PrimaryPart or not mob:FindFirstChildOfClass("Humanoid") or mob.Humanoid.Health <= 0 or (tick() - startKillThisNPC) >= 90
+	else
+        LogChange("bone_target", "bone: waiting for spawn")
+        SetStatus("bone farm | waiting for spawn")
+		Tween(CFrame.new(-9515, 164, 5786), 350).Completed:Wait()
+	end
+end
+
+local function FarmKataLogic()
+    LogChange("cake_farm", "cake: checking prince")
+	Travel.Sea3()
+	if LocalPlayer:DistanceFromCharacter(Vector3.new(-2132, 70, -12319)) >= 1200 and not GetCakePrince() then
+		Tween(CFrame.new(-2251, 146, -12196), 350).Completed:Wait()
+	end
+	if GetCakePrince() then
+        LogChange("cake_target", "cake: fighting cake prince")
+        SetStatus("cake farm | fighting cake prince")
+		local Target = GetCakePrince()
+		repeat
+			if LocalPlayer:DistanceFromCharacter(Target.PrimaryPart.CFrame.Position) >= 1200 and GetCakePrince() then
+				StopTween()
+				Tween(workspace.Map.CakeLoaf.BigMirror.Main.CFrame, 350).Completed:Wait()
+				task.wait(0.75)
+			end
+			Tween(Target.PrimaryPart.CFrame * CFrame.new(0, 17.5, 10), 350)
+			if LocalPlayer:DistanceFromCharacter(Target.PrimaryPart.CFrame.Position) <= 200 then
+				Tween(Target.PrimaryPart.CFrame * CFrame.new(0, 17.5, 10), math.huge)
+				if LocalPlayer:DistanceFromCharacter(Target.PrimaryPart.CFrame.Position) <= 40 then
+					EquipWeapon()
+					Attack()
+				end
+			end
+			task.wait()
+		until not Target or not GetCakePrince() or Character.Humanoid.Health <= 0
+	else
+		local mob = nil
+		local min = math.huge
+		for _, v in workspace.Enemies:GetChildren() do
+			if v:FindFirstChild("HumanoidRootPart") and v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
+				local dist = LocalPlayer:DistanceFromCharacter(v.HumanoidRootPart.Position)
+				if dist < min then
+					min = dist
+					mob = v
+				end
+			end
+		end
+		if mob and table.find(MobsCakePrince, mob.Name) and mob:FindFirstChild("Humanoid") and mob:FindFirstChild("HumanoidRootPart") and mob.Humanoid.Health > 0 then
+            LogChange("cake_target", "cake: farming " .. string.lower(mob.Name))
+            SetStatus("cake farm | " .. string.lower(mob.Name))
+			TakeQuestCake(mob.Name)
+			startKillThisNPC = tick()
+			repeat
+				task.wait()
+				Tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 0), 350)
+				if LocalPlayer:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 200 then
+					Tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 0), math.huge)
+					if LocalPlayer:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 40 then
+						BringMob(mob.Name)
+						EquipWeapon()
+						Attack()
+					end
+				end
+			until not mob
+				or not mob:FindFirstChild("Humanoid")
+				or mob.Humanoid.Health <= 0
+				or not mob:FindFirstChild("HumanoidRootPart")
+				or (tick() - startKillThisNPC) >= 90
+		end
+	end
+end
+
+local function GetCDKLogic()
+    LogChange("cdk", "cdk: checking progress")
+	Travel.Sea3()
+	if CommF_:InvokeServer("CDKQuest", "OpenDoor") == "can" then
+		CommF_:InvokeServer("CDKQuest", "OpenDoor", true)
+	end
+	local q = CommF_:InvokeServer("CDKQuest", "Progress")
+    LogChange("cdk_progress", "cdk: evil " .. tostring(q.Evil) .. " / good " .. tostring(q.Good))
+	if q.Evil == 0 or q.Evil == -3 then
+        LogChange("cdk_stage", "cdk: evil trial - mythological pirate")
+        SetStatus("cdk | evil trial - mythological pirate")
+		CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+		if workspace.Enemies:FindFirstChild("Mythological Pirate") then
+			repeat
+				task.wait()
+				Tween( workspace.Enemies:FindFirstChild("Mythological Pirate").HumanoidRootPart.CFrame * CFrame.new(5, 0, 0), 350 )
+			until CommF_:InvokeServer("CDKQuest", "Progress").Evil ~= -3
+				and GetMaterial("Alucard Fragment") == 1
+		else
+			Tween(Vector3.new(-13239, 520, -6813), 350).Completed:Wait()
+		end
+	elseif q.Evil == 1 or q.Evil == -4 then
+        LogChange("cdk_stage", "cdk: evil trial - haze mobs")
+        SetStatus("cdk | evil trial - haze mobs")
+		CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+		if LocalPlayer:FindFirstChild("QuestHaze") then
+			for _, v in LocalPlayer.QuestHaze:GetChildren() do
+				if v.Value > 0 then
+                    LogChange("cdk_haze_target", "cdk: clearing " .. string.lower(v.Name) .. " " .. tostring(v.Value))
+                    SetStatus("cdk | clearing " .. string.lower(v.Name))
+					repeat
+						task.wait()
+						if LocalPlayer:DistanceFromCharacter( ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder[v.Name].CFrame.Position ) >= 600 then
+							Tween(ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder[v.Name].CFrame, 350).Completed:Wait()
+						end
+						for _, v2 in workspace.Enemies:GetChildren() do
+							if v2.Name == v.Name and v2:FindFirstChild("HumanoidRootPart") and v2:FindFirstChild("Humanoid") and v2.Humanoid.Health > 0 then
+								repeat
+									task.wait()
+									Tween(v2.HumanoidRootPart.Position + Vector3.new(0, 25, 10), 350)
+									if LocalPlayer:DistanceFromCharacter(v2.HumanoidRootPart.Position) <= 40 then
+										BringMob(v2.Name)
+										EquipWeapon()
+										Attack()
+									end
+								until not v2.Humanoid or not v2.HumanoidRootPart or v2.Humanoid.Health <= 0 or not v2
+								break
+							end
+						end
+					until not v or v.Value == 0 or not LocalPlayer:FindFirstChild("QuestHaze")
+				end
+			end
+		end
+	elseif q.Evil == 2 or q.Evil == -5 then
+        LogChange("cdk_stage", "cdk: evil trial - hell dimension")
+        SetStatus("cdk | evil trial - hell dimension")
+		CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+		if workspace.Enemies:FindFirstChild("Soul Reaper") or workspace.Map:FindFirstChild("HellDimension") then
+			if workspace.Enemies:FindFirstChild("Soul Reaper") and not workspace.Map:FindFirstChild("HellDimension") then
+				repeat
+					Tween(workspace.Enemies:FindFirstChild("Soul Reaper").HumanoidRootPart.CFrame, 350).Completed:Wait()
+					task.wait()
+				until workspace.Map:FindFirstChild("HellDimension")
+			end
+			if tw then
+				tw:Cancel()
+			end
+			task.wait(1)
+			for i = 1, 3 do
+                LogChange("cdk_torch", "cdk: lighting hell torch " .. tostring(i) .. "/3")
+                SetStatus("cdk | lighting hell torch " .. tostring(i) .. "/3")
+				Tween(workspace.Map.HellDimension["Torch" .. i].CFrame, 350).Completed:Wait()
+				fireproximityprompt(workspace.Map.HellDimension["Torch" .. i].ProximityPrompt)
+				repeat
+					task.wait()
+				until #workspace.Enemies:GetChildren() > 0
+				for _, v in workspace.Enemies:GetChildren() do
+					if LocalPlayer:DistanceFromCharacter(v.HumanoidRootPart.CFrame.Position) <= 300 and v.HumanoidRootPart and v.Humanoid and v.Humanoid.Health > 0 then
+						repeat
+							task.wait()
+							Tween(v.HumanoidRootPart.CFrame * CFrame.new(0, 25, 10), 350)
+							if LocalPlayer:DistanceFromCharacter(v.HumanoidRootPart.Position) <= 210 then
+								Tween(v.HumanoidRootPart.CFrame * CFrame.new(0, 25, 10), math.huge)
+								if LocalPlayer:DistanceFromCharacter(v.HumanoidRootPart.Position) <= 40 then
+									BringMob(v.Name)
+									EquipWeapon()
+									Attack()
+								end
+							end
+						until not v
+							or not v:FindFirstChild("Humanoid")
+							or v.Humanoid.Health <= 0
+							or not v:FindFirstChild("HumanoidRootPart")
+					end
+				end
+			end
+		else
+			local boneNPCs = {
+				"Reborn Skeleton",
+				"Living Zombie",
+				"Demonic Soul",
+				"Posessed Mummy",
+			}
+			repeat
+				task.wait()
+				local mob = nil
+				local min = math.huge
+				for _, v in workspace.Enemies:GetChildren() do
+					if v:FindFirstChild("HumanoidRootPart") and v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 and table.find(boneNPCs, v.Name) then
+						local dist = LocalPlayer:DistanceFromCharacter(v.HumanoidRootPart.Position)
+						if dist < min then
+							min = dist
+							mob = v
+						end
+					end
+				end
+				if mob and mob.HumanoidRootPart and mob.Humanoid and mob.Humanoid.Health > 0 then
+					repeat
+						task.wait()
+						Tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 5), 350)
+						if LocalPlayer:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 210 then
+							Tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 5), math.huge)
+							if LocalPlayer:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 30 then
+								BringMob(mob.Name)
+								EquipWeapon()
+								Attack()
+							end
+						end
+					until not mob
+						or not mob:FindFirstChild("Humanoid")
+						or mob.Humanoid.Health <= 0
+						or not mob:FindFirstChild("HumanoidRootPart")
+				else
+					Tween(CFrame.new(-9515, 164, 5786), 350).Completed:Wait()
+				end
+			until LocalPlayer.Backpack:FindFirstChild("Hallow Essence") or CheckMonster("Soul Reaper")
+			if LocalPlayer.Backpack:FindFirstChild("Hallow Essence") then
+				EquipTool("Hallow Essence")
+				if Character:FindFirstChild("Hallow Essence") then
+					firetouchinterest(Character.HumanoidRootPart, workspace.Map["Haunted Castle"].Summoner.Detection, 1)
+					firetouchinterest(Character.HumanoidRootPart, workspace.Map["Haunted Castle"].Summoner.Detection, 0)
+				end
+			end
+		end
+	elseif q.Good == 0 or q.Good == -3 then
+        LogChange("cdk_stage", "cdk: good trial - finding boats")
+        SetStatus("cdk | good trial - finding boats")
+		CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+		for _, x in {CFrame.new(-9550, 21, 4690), CFrame.new(-6120, 16, -2250), CFrame.new(-9530, 7, -8370)} do
+			repeat
+				LocalPlayer.Character.HumanoidRootPart.CFrame = x
+				task.wait()
+			until workspace.NPCs:FindFirstChildWhichIsA("Model")
+				and workspace.NPCs:FindFirstChildWhichIsA("Model").Name:find("Boat")
+			for _, n in workspace.NPCs:GetChildren() do
+				if n.Name:find("Boat") then
+					CommF_:InvokeServer("CDKQuest", "BoatQuest", n)
+				end
+			end
+		end
+	elseif q.Good == 1 or q.Good == -4 then
+        LogChange("cdk_stage", "cdk: good trial - reaching objective")
+        SetStatus("cdk | good trial - reaching objective")
+		CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+		Tween(CFrame.new(6148.4116210938, 294.38687133789, -6741.1166992188), 350)
+	elseif q.Good == 2 or q.Good == -5 then
+        LogChange("cdk_stage", "cdk: good trial - heavenly dimension")
+        SetStatus("cdk | good trial - heavenly dimension")
+		CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+		if workspace.Map:FindFirstChild("HeavenlyDimension") ~= nil and workspace.Map:FindFirstChild("Heavenly Dimension") then
+			if workspace.Map.HeavenlyDimension.Exit.Color ~= Color3.fromRGB(0, 0, 0) then
+				firetouchinterest( workspace.Map.HeavenlyDimension.Exit.Touchinterest, LocalPlayer.Character.HumanoidRootPart, 0 )
+			else
+				for i = 1, 3 do
+                    LogChange("cdk_heaven_torch", "cdk: lighting heaven torch " .. tostring(i) .. "/3")
+                    SetStatus("cdk | lighting heaven torch " .. tostring(i) .. "/3")
+					repeat
+						task.wait()
+						local e = workspace.Enemies:FindFirstChildWhichIsA("Model", true)
+						if e and (e.Name:find("Cursed Skeleton") or e.Name:find("Heaven")) then
+							KillMonster(e.Name)
+						else
+							if workspace.Map.HeavenlyDimension["Torch" .. i].ProximityPrompt.Enabled then
+								Tween(workspace.Map.HeavenlyDimension["Torch" .. i].CFrame, 350).Completed:Wait()
+								fireproximityprompt(workspace.Map.HeavenlyDimension["Torch" .. i].ProximityPrompt)
+							end
+						end
+					until not workspace.Map.HeavenlyDimension["Torch" .. i].ProximityPrompt.Enabled
+						or workspace.Map.HeavenlyDimension.Exit.Color ~= Color3.fromRGB(0, 0, 0)
+						or Character.Humanoid.Health <= 0
+					StopTween()
+				end
+			end
+		else
+			if CheckMonster("Cake Queen") then
+				KillMonster("Cake Queen")
+				StopTween()
+			else
+				HopLowServer()
+			end
+		end
+	end
+end
+
+CheckedMelee = false
+MeleeData = {
+
+	BlackLeg = 0,
+	Electro = 0,
+	FishmanKarate = 0,
+
+	SharkmanKarate = 0,
+	DeathStep = 0,
+	DragonClaw = 0,
+	Superhuman = 0,
+
+	ElectricClaw = 0,
+	DragonTalon = 0,
+	GodHuman = 0,
+	SanguineArt = 0,
+}
+
+MeleePrices = {
+	BlackLeg = {
+		Price = {
+			Beli = 150000,
+		},
+		Id = "BlackLeg",
+		NextLevelRequirement = 400,
+	},
+	Electro = {
+		Price = {
+			Beli = 500000,
+		},
+		Id = "Electro",
+		NextLevelRequirement = 400,
+	},
+	FishmanKarate = {
+		Price = {
+			Beli = 750000,
+		},
+		NextLevelRequirement = 400,
+	},
+	DragonClaw = {
+		Price = {
+			Fragments = 1500,
+		},
+		NextLevelRequirement = 400,
+	},
+	Superhuman = {
+		Price = {
+			Beli = 3000000,
+		},
+		NextLevelRequirement = 400,
+	},
+	DeathStep = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	SharkmanKarate = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	ElectricClaw = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	DragonTalon = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	Godhuman = {
+		Price = {
+			Beli = 5000000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 350,
+	},
+}
+
+Name2Name = {
+	["Water Kung Fu"] = "FishmanKarate",
+	["Electric"] = "Electro",
+	["Dark Step"] = "BlackLeg",
+	["Dragon Breath"] = "DragonClaw",
+}
+local lastMeleeDataCheck = 0
+local function CheckMeleeMastery()
+	local now = tick()
+	if (now - lastMeleeDataCheck) < 10 then
+		return
+	end
+	lastMeleeDataCheck = now
+
+	if not CheckedMelee then
+        LogChange("melee_data", "melee: checking data")
+	end
+
+	local success = pcall(function()
+		local data = IRS:GetItems(KEYS.MASTERY)
+		for _, v in data do
+			local matched = MATCH(v.ItemId)
+			local item = matched and matched._ok
+			if item and item.Index and item.Display then
+				local n = item.Index.StorageKey
+				if item.Display.Category == "Fighting Style" and n then
+					local key = Name2Name[n] or n:gsub(" ", "")
+					if MeleeData[key] ~= nil then
+						MeleeData[key] = tonumber(v.Value) or MeleeData[key]
+					end
+				end
+			end
+		end
+	end)
+
+	if success then
+		CheckedMelee = true
+        LogChange("melee_data", "melee: data loaded")
+    else
+        LogChange("melee_data", "melee: data load failed")
+	end
+end
+
+local CheckCanDungeon, AutoDungeon
+
+local GetMeleeLogics = {
+	SharkmanKarate = function()
+		if not World.Sea2() then
+			while true do
+				CommF_:InvokeServer("TravelDressrosa")
+				task.wait(10)
+			end
+		end
+		local check = CommF_:InvokeServer("BuySharkmanKarate", true)
+		if (not HasItem("Water Key")) and check ~= 0 and check ~= 1 and typeof(check) == "string" then
+			if CheckMonster("Tide Keeper") then
+				KillMonster("Tide Keeper")
+			else
+				HopLowServer()
+				task.wait(5)
+			end
+		else
+			TweenToMeleeBuyer("SharkmanKarate")
+			CommF_:InvokeServer("BuySharkmanKarate", true)
+			CommF_:InvokeServer("BuySharkmanKarate")
+		end
+	end,
+	DeathStep = function()
+		if not World.Sea2() then
+			while true do
+				CommF_:InvokeServer("TravelDressrosa")
+				task.wait(10)
+			end
+		end
+		local check = CommF_:InvokeServer("OpenLibrary")
+		if not HasItem("Library Key") and not check then
+			if CheckMonster("Awakened Ice Admiral") then
+				KillMonster("Awakened Ice Admiral")
+			else
+				HopLowServer()
+				task.wait(5)
+			end
+		elseif HasItem("Library Key") then
+			CommF_:InvokeServer("OpenLibrary")
+		elseif check == true then
+			TweenToMeleeBuyer("DeathStep")
+			CommF_:InvokeServer("BuyDeathStep")
+		end
+	end,
+	ElectricClaw = function()
+		Travel.Sea3()
+		TweenToMeleeBuyer("ElectricClaw")
+		CommF_:InvokeServer("BuyElectricClaw", "Start")
+		Tween(CFrame.new(-12550, 336, -7510), 350).Completed:Wait()
+		task.wait(0.5)
+		TweenToMeleeBuyer("ElectricClaw")
+		CommF_:InvokeServer("BuyElectricClaw")
+	end,
+	DragonTalon = function()
+		Travel.Sea3()
+		repeat
+			task.wait()
+			FarmBoneLogic()
+			if GetMaterial("Bones") >= 50 then
+				CommF_:InvokeServer("Bones", "Buy", 1, 1)
+			end
+		until HasItem("Fire Essence")
+		TweenToMeleeBuyer("DragonTalon")
+		CommF_:InvokeServer("BuyDragonTalon", true)
+		CommF_:InvokeServer("BuyDragonTalon")
+	end,
+}
+
+local function CheckYama()
+	return CommF_:InvokeServer("EliteHunter", "Progress") or 0
+end
+
+local function MeleeKaitunLogic()
+    LogChange("melee_logic", "melee: checking styles")
+	if Character then
+		local beli = LocalPlayer.Data.Beli.Value
+		if not CollectionService:HasTag(Character, "Buso") and (beli >= 25000) then
+			CommF_:InvokeServer("BuyHaki", "Buso")
+		end
+		if not CollectionService:HasTag(Character, "Geppo") and (beli >= 10000) then
+			CommF_:InvokeServer("BuyHaki", "Geppo")
+		end
+		if not CollectionService:HasTag(Character, "Soru") and (beli >= 100000) then
+			CommF_:InvokeServer("BuyHaki", "Soru")
+		end
+	else
+		return
+	end
+	if not CheckedMelee then
+		CheckMeleeMastery()
+	end
+	for _, v in {"BlackLeg", "Electro", "FishmanKarate"} do
+		local realName = v:gsub("(%l)(%u)", "%1 %2")
+
+			if (MeleeData[v] or 0) < 400 then
+            LogChange("melee_progress", "melee: " .. string.lower(realName) .. " " .. tostring(MeleeData[v] or 0) .. "/400")
+
+			if (MeleeData[v] or 0) == 0 and LocalPlayer.Data.Beli.Value < MeleePrices[v].Price.Beli then
+                LogChange("melee_wait", "melee: need beli for " .. string.lower(realName))
+
+				return
+			end
+			if not HasItem(realName) then
+                LogChange("melee_action", "melee: getting " .. string.lower(realName))
+				if not TweenToMeleeBuyer(v) then
+					return
+				end
+				task.wait(0.5)
+				CommF_:InvokeServer("Buy" .. v)
+			end
+			return
+		end
+	end
+
+	if not World.Sea1() then
+		for _, v in {"DragonClaw", "Superhuman", "DeathStep", "SharkmanKarate"} do
+			local realName = v:gsub("(%l)(%u)", "%1 %2")
+			if (MeleeData[v] or 0) < 400 then
+				local hasEnoughEco = (
+					(MeleePrices[v].Price.Beli == nil) or (LocalPlayer.Data.Beli.Value >= MeleePrices[v].Price.Beli)
+				)
+					and (
+						(MeleePrices[v].Price.Fragments == nil)
+						or (LocalPlayer.Data.Fragments.Value >= MeleePrices[v].Price.Fragments)
+					)
+				if (MeleeData[v] or 0) == 0 and hasEnoughEco then
+                    LogChange("melee_action", "melee: unlocking " .. string.lower(realName))
+					if v ~= "DragonClaw" and v ~= "Superhuman" then
+						GetMeleeLogics[v]()
+						return true
+					else
+						TweenToMeleeBuyer(v)
+						if v == "Superhuman" then
+							CommF_:InvokeServer("Buy" .. v)
+						else
+							CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+						end
+					end
+				elseif (MeleeData[v] or 0) == 0 and (MeleePrices[v].Price.Fragments and (LocalPlayer.Data.Fragments.Value < MeleePrices[v].Price.Fragments)) and CheckCanDungeon() then
+                    LogChange("melee_action", "melee: farming fragments")
+					if (not World.Sea1()) and LocalPlayer.Data.Level.Value >= 1250 then
+						AutoDungeon()
+					end
+				elseif (MeleeData[v] or 0) == 0 and not hasEnoughEco then
+                    LogChange("melee_wait", "melee: waiting for " .. string.lower(realName) .. " resources")
+				elseif (MeleeData[v] or 0) > 0 and not HasItem(realName) then
+					if not TweenToMeleeBuyer(v) then
+						break
+					end
+					if v == "DragonClaw" then
+						CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+					else
+						CommF_:InvokeServer("Buy" .. v)
+					end
+				end
+				return
+			end
+		end
+		for _, v in {"ElectricClaw", "DragonTalon", "Godhuman"} do
+			local realName = v:gsub("(%l)(%u)", "%1 %2")
+			if (MeleeData[v] or 0) < 400 then
+				local hasEnoughEco = (
+					(MeleePrices[v].Price.Beli == nil) or (LocalPlayer.Data.Beli.Value >= MeleePrices[v].Price.Beli)
+				)
+					and (
+						(MeleePrices[v].Price.Fragments == nil)
+						or (LocalPlayer.Data.Fragments.Value >= MeleePrices[v].Price.Fragments)
+					)
+				if (MeleeData[v] or 0) == 0 and hasEnoughEco then
+                    LogChange("melee_action", "melee: unlocking " .. string.lower(realName))
+					if v == "Godhuman" then
+						print("godhuman...")
+						GetGodHuman()
+					else
+						GetMeleeLogics[v]()
+					end
+					return true
+				elseif (MeleeData[v] or 0) == 0 and (MeleePrices[v].Price.Fragments and (LocalPlayer.Data.Fragments.Value < MeleePrices[v].Price.Fragments)) and CheckCanDungeon() then
+					if (not World.Sea1()) and LocalPlayer.Data.Level.Value >= 1250 then
+						AutoDungeon()
+					end
+				elseif (MeleeData[v] or 0) == 0 and not hasEnoughEco then
+                    LogChange("melee_wait", "melee: waiting for " .. string.lower(realName) .. " resources")
+				elseif (MeleeData[v] or 0) > 0 and not Character:FindFirstChild(realName) and not LocalPlayer.Backpack:FindFirstChild(realName) then
+					if not TweenToMeleeBuyer(v) then
+						break
+					end
+					CommF_:InvokeServer("Buy" .. v)
+				end
+				return
+			end
+		end
+	end
+end
+
+KEYS = require(ReplicatedStorage.ItemReplicationService.KEYS)
+IRS = require(ReplicatedStorage.ItemReplicationService)
+MATCH = require(ReplicatedStorage.ItemConfig.Storage).match
+local function GetUseableFruit()
+	local data = IRS:GetItems(KEYS.QUANTITY)
+	for _, v in data do
+		local item = MATCH(v.ItemId)._ok
+		if item.Display.Category == "Blox Fruit" and item.Quality.MoneyPrice < 1000000 then
+			return item.Index.StorageKey
+		end
+	end
+end
+
+CheckCanDungeon = function()
+	local res = CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+	if HasItem("Special Microchip") then
+		return true
+	elseif GetUseableFruit() then
+		return true
+	elseif LocalPlayer.Data.Beli.Value >= 100000 and ((type(res) == "number" and res == 1) or (type(res) == "string" and not res:find("wait"))) then
+		return true
+	end
+end
+
+local RaidController = {
+	isRaiding = false,
+}
+RaidController.RaidState_Connection = nil
+if World.Sea2() or World.Sea3() then
+	if ReplicatedStorage.Remotes:FindFirstChild("Raids") then
+		while not RaidController.RaidState_Connection do
+			RaidController.RaidState_Connection = ReplicatedStorage.Remotes.Raids.OnClientEvent:Connect(function(a)
+				if a == "StartTimer" then
+					RaidController.isRaiding = true
+				else
+					RaidController.isRaiding = false
+				end
+			end)
+			task.wait(0.5)
+		end
+	end
+end
+
+local function KillAura(distance)
+	for _, v in workspace.Enemies:GetChildren() do
+		if v:FindFirstChild("HumanoidRootPart") and v:FindFirstChildOfClass("Humanoid") then
+			if LocalPlayer:DistanceFromCharacter(v.PrimaryPart.Position) <= distance then
+				v.Humanoid:ChangeState(15)
+			end
+		end
+	end
+end
+
+AutoDungeon = function()
+    LogChange("raid", "raid: preparing")
+	local res = CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+	while not Character or not Character.PrimaryPart do
+		task.wait()
+	end
+	if not RaidController.isRaiding then
+		if not (LocalPlayer.Backpack:FindFirstChild("Special Microchip") or Character:FindFirstChild("Special Microchip")) then
+            LogChange("raid_stage", "raid: getting microchip")
+            SetStatus("raid | getting microchip")
+			if LocalPlayer.Data.Beli.Value >= 100000 and ((type(res) == "number" and res == 1) or (type(res) == "string" and not res:find("wait"))) then
+				CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+			else
+				PAUSE_AUTO_STORE = true
+				CommF_:InvokeServer("LoadFruit", GetUseableFruit())
+				task.wait(0.5)
+				CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+				PAUSE_AUTO_STORE = false
+			end
+		end
+		if World.Sea2() then
+            LogChange("raid_stage", "raid: summoning at sea 2")
+            SetStatus("raid | summoning at sea 2")
+			local clickDetector = workspace.Map.CircleIsland.RaidSummon2:FindFirstChildWhichIsA("ClickDetector", true)
+			if clickDetector then
+				pcall(fireclickdetector, clickDetector)
+			end
+		elseif World.Sea3() then
+            LogChange("raid_stage", "raid: summoning at sea 3")
+            SetStatus("raid | summoning at sea 3")
+			Tween(Vector3.new(-5018, 315, -2828), 300).Completed:Wait()
+			task.wait(1)
+			local clickDetector = workspace.Map["Boat Castle"].RaidSummon2:FindFirstChildWhichIsA("ClickDetector", true)
+			if clickDetector then
+				pcall(fireclickdetector, clickDetector)
+			end
+		end
+		local startWait = tick()
+        LogChange("raid_state", "raid: waiting to join")
+        SetStatus("raid | waiting to join")
+		repeat
+			SetStatus("raid | waiting to join")
+			StopTween()
+			task.wait(0.25)
+		until RaidController.isRaiding or (tick() - startWait) >= 30
+        LogChange("raid_state", RaidController.isRaiding and "raid: started" or "raid: join timed out")
+        SetStatus(RaidController.isRaiding and "raid | started" or "raid | join timed out")
+		task.wait(0.5)
+		while RaidController.isRaiding do
+            LogChange("raid_state", "raid: clearing island")
+			SetStatus("raid | clearing island")
+			for _, v in workspace.Enemies:GetChildren() do
+				if v.PrimaryPart and v:FindFirstChildOfClass("Humanoid") and v:FindFirstChildOfClass("Humanoid").Health > 0 and LocalPlayer:DistanceFromCharacter(v.PrimaryPart.Position) <= 2000 then
+					repeat
+						task.wait()
+						pcall(sethiddenproperty, LocalPlayer, "SimulationRadius", math.huge)
+						pcall(function()
+							Tween(v.PrimaryPart.Position + Vector3.new(0, 28, 15), 350)
+							if LocalPlayer:DistanceFromCharacter(v.PrimaryPart.Position) <= 200 then
+								Tween(v.PrimaryPart.Position + Vector3.new(0, 28, 15), math.huge)
+								if LocalPlayer:DistanceFromCharacter(v.PrimaryPart.Position) <= 50 then
+									EquipWeapon()
+									Attack()
+								end
+							end
+						end)
+					until not v
+						or not v.PrimaryPart
+						or not v:FindFirstChildOfClass("Humanoid")
+						or v:FindFirstChildOfClass("Humanoid").Health == 0
+					break
+				end
+			end
+			local found = false
+			for i = 5, 1, -1 do
+				for _, z in workspace["_WorldOrigin"].Locations:GetChildren() do
+					if z.Name == ("Island " .. i) and LocalPlayer:DistanceFromCharacter( workspace["_WorldOrigin"].Locations["Island " .. i]:GetPivot().Position ) <= 6000 then
+                        LogChange("raid_island", "raid: moving to island " .. tostring(i))
+                        SetStatus("raid | moving to island " .. tostring(i))
+						found = true
+						Tween( workspace["_WorldOrigin"].Locations["Island " .. i]:GetPivot() * CFrame.new(100, 70, 100), 350 )
+						task.wait(0.5)
+						break
+					end
+				end
+				if found then
+					break
+				end
+			end
+			task.wait()
+		end
+	end
+	 task.wait(5)
+    LogChange("raid_state", "raid: cycle ended")
+end
+
+local function GetYama()
+    LogChange("yama", "yama: unlocking")
+    SetStatus("yama | unlocking")
+	repeat
+		fireclickdetector(workspace.Map.Waterfall.SealedKatana.Hitbox.ClickDetector)
+		task.wait(0.5)
+	until LocalPlayer.Backpack:FindFirstChild("Yama")
+end
+
+local function CheckTushita()
+	return LocalPlayer.Data.Level.Value >= 2200
+end
+
+local function GetTushita()
+    LogChange("tushita", "tushita: checking progress")
+	if not workspace.Map.Turtle:FindFirstChild("TushitaGate") then
+        LogChange("tushita_stage", "tushita: defeating longma")
+        SetStatus("tushita | defeating longma")
+		if CheckMonster("Longma") then
+			KillMonster("Longma")
+		end
+	elseif (function() for _, v in {workspace.Enemies, ReplicatedStorage} do for _, v2 in v:GetChildren() do if v2:IsA("Model") and v2:FindFirstChild("Humanoid") and v2.Humanoid.Health > 0 and v2.Name:find("indra") then
+						return true
+					end
+				end
+			end
+		end)()
+	then
+		if not Character:FindFirstChild("Holy Torch") and not LocalPlayer.Backpack:FindFirstChild("Holy Torch") then
+            LogChange("tushita_stage", "tushita: collecting holy torch")
+            SetStatus("tushita | collecting holy torch")
+			Tween(workspace.Map.Waterfall.SecretRoom.Room.Door.Door.Hitbox.CFrame, 350).Completed:Wait()
+			task.wait(1)
+		else
+			for i = 1, 5, 1 do
+                LogChange("tushita_torch", "tushita: lighting torch " .. tostring(i) .. "/5")
+                SetStatus("tushita | lighting torch " .. tostring(i) .. "/5")
+				EquipTool("Holy Torch")
+				Tween(workspace.Map.Turtle.QuestTorches["Torch" .. tostring(i)].Particles.Main.Enabled, 350).Completed:Wait()
+			end
+		end
+	end
+end
+
+local c = 0
+local function AutoChest()
+	local m = workspace.Map:GetDescendants()
+	local h = Character:FindFirstChild("Humanoid") or false
+	for i = 1, #m do
+		local v = m[i]
+		if v:IsA("BasePart") and v.Name:find("Chest") and (v.Name:match("%d+") or v.Name:find("Frag")) and v.CanTouch then
+			if (function() for _, v in {Character, LocalPlayer.Backpack} do for _, v2 in v:GetChildren() do if v2.Name == "God's Chalice" or v2.Name == "Fist of Darkness" or v2.Name == "Sweet Chalice" then
+								return true
+							end
+						end
+					end
+					return false
+				end)()
+			then
+				break
+			end
+			if c >= 10 then
+				c = 0
+				h.Health = 0
+			else
+				if Character.PrimaryPart and Character:FindFirstChildOfClass("Humanoid") then
+					if Character.Humanoid.Health > 0 then
+						Character:SetPrimaryPartCFrame(v.CFrame * CFrame.new(0, 2, 0))
+						c = c + 1
+					end
+				end
+			end
+			task.wait(0.2)
+		end
+	end
+end
+
+local function CheckHakiLegendInTitles(NAME_HAKI)
+	local res, kl = pcall(function()
+		CommF_:InvokeServer("getTitles")
+	end)
+	if not res or not kl or typeof(kl) ~= "table" then
+		return false
+	end
+	local gg = kl[NAME_HAKI]
+	if not gg then
+		return false
+	end
+	for _, v in kl do
+		if v.Unlocked and v.Description and v.Description:find(gg) then
+			return true
+		end
+	end
+	return false
+end
+
+local function GetTitle(title)
+	local a = CommF_:InvokeServer("getTitles") or {}
+	for _, v in a do
+		if v.InternalName == title and v.Name ~= "(LOCKED)" then
+			return true
+		end
+	end
+	return false
+end
+
+SWAN_KILLED = false
+if GetTitle("Heavenly Devil") then
+	SWAN_KILLED = true
+end
+local function GetSwanKilled()
+	return SWAN_KILLED
+end
+
+task.spawn(function()
+	for _, v in {"EASTEREXP", "BANEXPLOIT", "NOMOREHACKS", "WildDares", "BossBuild", "GetPranked", "EARN_FRUITS", "Sub2UncleKizaru", "FIGHT4FRUIT", "kittgaming", "TRIPLEABUSE", "Sub2CaptainMaui", "Sub2Fer999", "Enyu_is_Pro", "Magicbus", "JCWK", "Starcodeheo", "Bluxxy", "SUB2GAMERROBOT_EXP1", "Sub2NoobMaster123", "Sub2Daigrock", "Axiore", "TantaiGaming", "StrawHatMaine", "Sub2OfficialNoobie", "TheGreatAce", "SEATROLLIN", "24NOADMIN", "ADMIN_TROLL", "NEWTROLL", "SECRET_ADMIN", "staffbattle", "NOEXPLOIT", "NOOB2ADMIN", "CODESLIDE", "fruitconcepts"} do
+		ReplicatedStorage.Remotes.Redeem:InvokeServer(v)
+	end
+end)
+
+task.spawn(function()
+	while task.wait() do
+		if LocalPlayer.Data.Points.Value > 0 then
+			local Melee = LocalPlayer.Data.Stats.Melee.Level.Value
+			local Defense = LocalPlayer.Data.Stats.Defense.Level.Value
+			local Sword = LocalPlayer.Data.Stats.Sword.Level.Value
+			CommF_:InvokeServer("AddPoint","Melee",LocalPlayer.Data.Level.Value * 2 - Melee)
+			CommF_:InvokeServer("AddPoint","Defense",LocalPlayer.Data.Level.Value - Defense)
+			if Melee == MaxLevel and Defense == MaxLevel then
+				CommF_:InvokeServer("AddPoint","Sword",LocalPlayer.Data.Level.Value * 3 - MaxLevel * 2)
+			end
+		end
+	end
+end)
+
+CAN_SPAWN_CAKE_PRINCE = true
+task.spawn(function()
+	while World.Sea3() do
+		if CAN_SPAWN_CAKE_PRINCE then
+			CommF_:InvokeServer("CakePrinceSpawner")
+		end
+		if GetMaterial("Bones") >= 50 then
+			CommF_:InvokeServer("Bones", "Buy", 1, 1)
+		end
+		task.wait(0.5)
+	end
+end)
+
+print("initialized")
+task.spawn(function()
+    print("main loop started")
+	while task.wait() do
+		if MeleeKaitunLogic() then
+			continue
+		end
+		if Config.CursedDualKatana and (function() local b = 0 for i in {"Tushita", "Yama"} do if CheckItem(i) then
+						LoadItem(i, "Sword")
+						for _, v in {LocalPlayer.Backpack, Character} do
+							if v.Name == i and v.ToolTip == "Sword" and v.Level.Value >= 350 then
+								b = b + 1
+							end
+						end
+					end
+				end
+				return b
+			end)() == 2
+			and LocalPlayer.Data.Level.Value >= 2200
+		then
+            LogChange("main_mode", "mode: cursed dual katana")
+			GetCDKLogic()
+		elseif Config.Saber and LocalPlayer.Data.Level.Value >= 200 and not CheckItem("Saber") then
+            LogChange("main_mode", "mode: saber")
+			GetSaber()
+		elseif World.Sea3() and ( (HasItem("Sweet Chalice") or HasItem("Sweet Chalice")) or (function() for _, v in {workspace.Enemies, ReplicatedStorage} do for _, v2 in v:GetChildren() do if v2.Name:find("indra") or v2.Name:find("Dough King") then
+								return true
+							end
+						end
+					end
+					return false
+				end)()
+			)
+		then
+            LogChange("main_mode", "mode: farm indra / dough king")
+			if (function() for _, v in {workspace.Enemies, ReplicatedStorage} do for _, v2 in v:GetChildren() do if v2.Name:find("indra") or v2.Name:find("Dough King") then
+								return true
+							end
+						end
+					end
+					return false
+				end)()
+			then
+				for _, v in {workspace.Enemies, ReplicatedStorage} do
+					for _, v2 in v:GetChildren() do
+						if (v2.Name:find("indra") or v2.Name:find("Dough King")) and v2:FindFirstChildOfClass("Humanoid") then
+							return KillMonster(v2.Name)
+						end
+					end
+				end
+			elseif HasItem("Sweet Chalice") then
+				local msg = CommF_:InvokeServer("CakePrinceSpawner")
+				if type(msg) == "string" and msg:find("defeat") then
+					pcall(FarmKataLogic)
+				end
+			elseif HasItem("God's Chalice") then
+				if (function() local b = 0 pcall(function() for _, v in workspace.Map["Boat Castle"].Summoner:GetChildren() do if v:IsA("Part") and v.Name == "Part" then
+									if v.Color ~= Color3.fromRGB(99, 95, 98) then
+										b = b + 1
+									end
+								end
+							end
+						end)
+						return b
+					end)() == 3
+				then
+					if not Character:FindFirstChild("God's Chalice") then
+                        LogChange("chalice_stage", "chalice: summoning boss")
+                        SetStatus("chalice | summoning boss")
+						EquipTool("God's Chalice")
+					end
+					pcall(firetouchinterest, workspace.Map["Boat Castle"].Summoner.Detection, Character.PrimaryPart)
+				else
+					if GetMaterial("Conjured Cocoa") >= 10 then
+						CommF_:InvokeServer("SweetChaliceNpc")
+					else
+						pcall(FarmMaterial, "Conjured Cocoa")
+					end
+				end
+			end
+		elseif LocalPlayer.Data.Level.Value >= 850 and not CheckItem("Warrior Helmet") then
+            LogChange("main_mode", "mode: bartilo quest")
+			DoBartiloQuest()
+		elseif Config.RaceV3 and LocalPlayer.Data.Level.Value >= 850 and LocalPlayer.Data.Beli.Value >= 500000 and GetRaceGrade() == "V1" and CheckItem("Warrior Helmet") then
+            LogChange("main_mode", "mode: race v2")
+			DoRaceV2()
+		elseif Config.RaceV3 and (LocalPlayer.Data.Level.Value >= 1000) and (LocalPlayer.Data.Beli.Value >= 2000000) and GetRaceGrade() == "V2" and GetSwanKilled() then
+            LogChange("main_mode", "mode: race v3")
+			DoRaceV3()
+		elseif Config.CursedDualKatana and World.Sea3() and GetElite() then
+            LogChange("main_mode", "mode: farm elite")
+			pcall(function()
+				for _, v2 in {workspace.Enemies, ReplicatedStorage} do
+					for _, v in v2:GetChildren() do
+						if v:IsA("Model") and v:GetAttribute("Level") and v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
+							if table.find({"Tyrant of the Skies", "Diablo", "Urban", "Deandre"}, v.Name) then
+								if QuestController.CurrentQuest:find(v.Name) then
+									return KillMonster(v.Name)
+								else
+									CommF_:InvokeServer("EliteHunter")
+								end
+							end
+						end
+					end
+				end
+			end)
+		elseif Config.SkullGuitar and LocalPlayer.Data.Level.Value >= 2300 then
+            LogChange("main_mode", "mode: skull guitar")
+			GetSG()
+		elseif World.Sea3() and GetCastleRaid() and false then
+			SetStatus("farm castle raid")
+			if LocalPlayer:DistanceFromCharacter(Vector3.new(-5000, 350, -3035)) > 700 then
+				CommF_:InvokeServer("requestEntrance", Vector3.new(-5000, 350, -3035))
+			end
+			for _, v in workspace.Enemies:GetChildren() do
+				if v.PrimaryPart and v:FindFirstChild("Humanoid") and LocalPlayer:DistanceFromCharacter(v.WorldPivot.Position) <= 700 then
+					repeat
+						task.wait()
+						EquipWeapon()
+						Tween(v:GetPivot() * CFrame.new(0, 20, 10), 350)
+						Attack()
+					until not v or not v.PrimaryPart or not v:FindFirstChild("Humanoid") or v.Humanoid.Health <= 0
+				end
+				break
+			end
+		elseif World.Sea2() and workspace.Enemies:FindFirstChild("Factory") and false then
+			SetStatus("farm factory")
+			local coreEnemy = workspace.Enemies:FindFirstChild("Core")
+			if coreEnemy and coreEnemy.Humanoid.Health > 0 then
+				repeat
+					task.wait()
+					EquipWeapon()
+					Tween(coreEnemy.HumanoidRootPart.CFrame, 300)
+					Attack()
+				until coreEnemy.Humanoid.Health <= 0
+			end
+		elseif Config.CursedDualKatana and CheckYama() >= 30 and not CheckItem("Yama") then
+            LogChange("main_mode", "mode: get yama")
+			SetStatus("yama | unlocking")
+			GetYama()
+		elseif Config.CursedDualKatana and World.Sea3() and not CheckItem("Tushita") and CheckMonster("rip_indra") then
+            LogChange("main_mode", "mode: get tushita")
+
+			GetTushita()
+		elseif LocalPlayer.Data.Level.Value >= 700 and World.Sea1() then
+            LogChange("main_mode", "mode: unlock second sea")
+			UnlockSecondSea()
+		elseif LocalPlayer.Data.Level.Value >= 1500 and World.Sea2() then
+            LogChange("main_mode", "mode: unlock third sea")
+			UnlockThirdSea()
+		elseif World.Sea2() and CheckMonster("Darkbeard") then
+			KillMonster("Darkbeard")
+		else
+            LogChange("main_mode", "mode: farm level")
+            if not title.Text:find("^farm |") then
+                SetStatus("farm level | level " .. tostring(LocalPlayer.Data.Level.Value))
+            end
+			if World.Sea2() then
+				if HasItem("Hidden Key") and not CheckItem("Rengoku") then
+					EquipTool("Hidden Key")
+					Tween(CFrame.new(6571, 298, -6967), 300).Completed:Wait()
+					task.wait(1)
+				elseif HasItem("Library Key") and workspace.Map.IceCastle.Hall.LibraryDoor.PhoeyuDoor.Transparency == 0 then
+					CommF_:InvokeServer("OpenLibrary")
+					task.wait(1)
+				elseif HasItem("Water Key") and CommF_:InvokeServer("BuySharkmanKarate", true):find("lost") then
+					if TweenToMeleeBuyer("SharkmanKarate") then
+						CommF_:InvokeServer("BuySharkmanKarate", true)
+						CommF_:InvokeServer("BuySharkmanKarate")
+					end
+				end
+			elseif World.Sea3() then
+				if HasItem("Fire Essence") and CommF_:InvokeServer("BuyDragonTalon", true):find("your") then
+					if TweenToMeleeBuyer("DragonTalon") then
+						CommF_:InvokeServer("BuyDragonTalon", true)
+						CommF_:InvokeServer("BuyDragonTalon")
+					end
+				end
+			end
+			if LocalPlayer.Data.Level.Value == MaxLevel then
+				pcall(FarmKataLogic)
+			else
+				pcall(FarmLevelLogic)
+			end
+		end
+	end
+end)
