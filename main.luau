@@ -28,7 +28,7 @@ do
     local player = Players.LocalPlayer
     local playerGui = player:WaitForChild("PlayerGui")
 
-    local KEY = "TEDDY-WINTER-2026"
+    local KEY = "TEDDY"
     local verified = false
     local cancelled = false
     local busy = false
